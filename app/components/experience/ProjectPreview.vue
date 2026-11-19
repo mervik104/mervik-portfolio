@@ -160,7 +160,7 @@ const host = computed(() => {
     const url = props.project.website
     if (!url) return `${props.project.slug}.preview`
     try {
-        return new URL(url).hostname.replace(/^www\./, '')
+        return new URL(url, 'https://mervik.ru').hostname.replace(/^www\./, '')
     } catch {
         return props.project.slug
     }

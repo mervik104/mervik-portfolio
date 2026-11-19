@@ -164,7 +164,7 @@ const allTech = computed(() => stack.flatMap(cat => cat.items.map(i => i.name)))
 
 const phoneHref = computed(() => `tel:${data.value.phone.replace(/[^+\d]/g, '')}`)
 
-const prettyHost = (url: string) => new URL(url).hostname.replace(/^www\./, '')
+const prettyHost = (url: string) => new URL(url, 'https://mervik.ru').hostname.replace(/^www\./, '')
 
 const contacts = [
     { key: 'contacts.telegram', href: TELEGRAM, icon: TelegramIcon },

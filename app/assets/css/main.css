@@ -145,6 +145,34 @@
 }
 
 /* -------------------------------------------------------------------------- */
+/* Intro splash                                                               */
+/* -------------------------------------------------------------------------- */
+
+#main {
+    transition: opacity 220ms ease;
+}
+
+html.intro-pending #main {
+    opacity: 0;
+    pointer-events: none;
+}
+
+html.intro-skip #main {
+    transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #main {
+        transition: none;
+    }
+
+    html.intro-pending #main {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
 /* Scroll reveal                                                              */
 /* -------------------------------------------------------------------------- */
 

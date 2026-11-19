@@ -8,6 +8,10 @@
 
     <Background />
 
+    <ClientOnly>
+      <IntroSplash />
+    </ClientOnly>
+
     <SectionNav :sections="navSections" />
 
     <main
@@ -52,6 +56,7 @@
 
 <script setup lang="ts">
 import Background from '@/components/shared/Background.vue';
+import IntroSplash from '@/components/shared/IntroSplash.vue';
 import Hero from '@/components/shared/Hero.vue';
 import LanguageToggle from '@/components/shared/LanguageToggle.vue';
 import SectionNav from '@/components/shared/SectionNav.vue';

@@ -75,8 +75,24 @@ export default defineNuxtConfig({
     baseURL: process.env.NUXT_APP_BASE_URL || '/',
     head: {
       script: [
-        // add the `js` class as early as possible — without JS content stays visible
-        { innerHTML: "document.documentElement.classList.add('js')", tagPriority: 'critical' },
+        // Add the `js` class early; without JS content stays visible.
+        // Also reserve the intro only on the home page, once per session.
+        {
+          innerHTML: `(() => {
+  document.documentElement.classList.add('js');
+  try {
+    const path = window.location.pathname;
+    if (path.includes('/resume/')) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.sessionStorage.getItem('intro_played') === 'true') return;
+    document.documentElement.classList.add('intro-pending');
+    window.setTimeout(() => {
+      document.documentElement.classList.remove('intro-pending');
+    }, 2500);
+  } catch (error) {}
+})()`,
+          tagPriority: 'critical',
+        },
       ],
       meta: [
         { charset: 'utf-8' },

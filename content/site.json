@@ -346,38 +346,6 @@
       "images": []
     },
     {
-      "slug": "nuxtgram",
-      "tech": [
-        "Nuxt.js",
-        "Vue.js",
-        "TypeScript",
-        "Tailwind CSS",
-        "SurrealDB",
-        "Pinia"
-      ],
-      "role": {
-        "ru": "Fullstack Developer",
-        "en": "Fullstack Developer"
-      },
-      "company": {
-        "ru": "Nuxtgram - Личный проект",
-        "en": "Nuxtgram - Personal project"
-      },
-      "period": {
-        "ru": "зима 2026 — наст. время",
-        "en": "Winter 2026 — present"
-      },
-      "description": {
-        "ru": "Instagram-подобная соцсеть: посты с фото, реакции, комментарии, подписки и профили. Главная идея — полностью serverless-архитектура без собственного бэкенд-монолита: только сервисы-провайдеры с чётким разделением ответственности.\n\nВход через Clerk, а выданный им JWT служит ещё и токеном для прямого подключения клиента к SurrealDB — права на данные задаются permissions в схеме базы, а не фронтендом. Cloudflare Worker проверяет тот же JWT и отвечает за все медиа-операции поверх Cloudflare R2: presigned URL с TTL, проверка владельца, лимиты размера. Real-time работает на LIVE-подписках SurrealDB.\n\nFrontend — SPA на Nuxt 4 (Vue 3.5, TypeScript), статика на GitHub Pages; состояние в Pinia, формы на vee-validate + Zod, UI на @nuxt/ui и Tailwind CSS 4, юнит-тесты на bun:test. Проект вырос из self-hosted бэкенда на Payload CMS, который сохранён в legacy-репозитории (nuxtgram-backend), а текущая версия целиком переехала на serverless.",
-        "en": "An Instagram-style social network: photo posts, reactions, comments, follows, and profiles. The core idea is a fully serverless architecture with no self-hosted backend monolith — only provider services with clearly separated responsibilities.\n\nSign-in goes through Clerk, and the JWT it issues doubles as the token for connecting the client directly to SurrealDB — data access is governed by permissions in the database schema, not by the frontend. A Cloudflare Worker verifies the same JWT and handles all media operations on top of Cloudflare R2: presigned URLs with a TTL, ownership checks, and size limits. Real-time updates run on SurrealDB LIVE subscriptions.\n\nThe frontend is a Nuxt 4 SPA (Vue 3.5, TypeScript) served as static files from GitHub Pages; state lives in Pinia, forms use vee-validate + Zod, the UI is built on @nuxt/ui and Tailwind CSS 4, and unit tests run on bun:test. The project grew out of a self-hosted Payload CMS backend, preserved in a legacy repository (nuxtgram-backend), while the current version has fully moved to serverless."
-      },
-      "github": "https://github.com/mervik104/nuxtgram-frontend",
-      "website": "https://nuxtgram.mervik.ru",
-      "status": "development",
-      "commercial": false,
-      "images": []
-    },
-    {
       "slug": "freshcheck",
       "tech": [
         "Nuxt.js",
@@ -433,8 +401,40 @@
         "en": "My personal portfolio site built with Nuxt and Tailwind CSS v4 — the one you are reading right now. Bilingual, with dark and light themes. I design, develop, and maintain it myself, with automatic deployment to GitHub Pages."
       },
       "github": "https://github.com/mervik104/mervik-portfolio",
-      "website": "https://mervik.ru",
+      "website": "/",
       "status": "maintenance",
+      "commercial": false,
+      "images": []
+    },
+    {
+      "slug": "nuxtgram",
+      "tech": [
+        "Nuxt.js",
+        "Vue.js",
+        "TypeScript",
+        "Tailwind CSS",
+        "SurrealDB",
+        "Pinia"
+      ],
+      "role": {
+        "ru": "Fullstack Developer",
+        "en": "Fullstack Developer"
+      },
+      "company": {
+        "ru": "Nuxtgram - Личный проект",
+        "en": "Nuxtgram - Personal project"
+      },
+      "period": {
+        "ru": "зима 2025 — наст. время",
+        "en": "Winter 2025 — present"
+      },
+      "description": {
+        "ru": "Instagram-подобная соцсеть: посты с фото, реакции, комментарии, подписки и профили. Главная идея — полностью serverless-архитектура без собственного бэкенд-монолита: только сервисы-провайдеры с чётким разделением ответственности.\n\nВход через Clerk, а выданный им JWT служит ещё и токеном для прямого подключения клиента к SurrealDB — права на данные задаются permissions в схеме базы, а не фронтендом. Cloudflare Worker проверяет тот же JWT и отвечает за все медиа-операции поверх Cloudflare R2: presigned URL с TTL, проверка владельца, лимиты размера. Real-time работает на LIVE-подписках SurrealDB.\n\nFrontend — SPA на Nuxt 4 (Vue 3.5, TypeScript), статика на GitHub Pages; состояние в Pinia, формы на vee-validate + Zod, UI на @nuxt/ui и Tailwind CSS 4, юнит-тесты на bun:test. Проект вырос из self-hosted бэкенда на Payload CMS, который сохранён в legacy-репозитории (nuxtgram-backend), а текущая версия целиком переехала на serverless.",
+        "en": "An Instagram-style social network: photo posts, reactions, comments, follows, and profiles. The core idea is a fully serverless architecture with no self-hosted backend monolith — only provider services with clearly separated responsibilities.\n\nSign-in goes through Clerk, and the JWT it issues doubles as the token for connecting the client directly to SurrealDB — data access is governed by permissions in the database schema, not by the frontend. A Cloudflare Worker verifies the same JWT and handles all media operations on top of Cloudflare R2: presigned URLs with a TTL, ownership checks, and size limits. Real-time updates run on SurrealDB LIVE subscriptions.\n\nThe frontend is a Nuxt 4 SPA (Vue 3.5, TypeScript) served as static files from GitHub Pages; state lives in Pinia, forms use vee-validate + Zod, the UI is built on @nuxt/ui and Tailwind CSS 4, and unit tests run on bun:test. The project grew out of a self-hosted Payload CMS backend, preserved in a legacy repository (nuxtgram-backend), while the current version has fully moved to serverless."
+      },
+      "github": "https://github.com/mervik104/nuxtgram-frontend",
+      "website": "https://nuxtgram.mervik.ru",
+      "status": "development",
       "commercial": false,
       "images": []
     },
