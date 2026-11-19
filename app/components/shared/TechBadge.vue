@@ -1,15 +1,14 @@
 <template>
     <component :is="url ? 'a' : 'span'" :href="url || undefined" :target="url ? '_blank' : undefined"
         :rel="url ? 'noopener noreferrer' : undefined" :title="name"
-        class="group/badge inline-flex items-center gap-1.5 rounded-md border border-neutral-800/70 bg-neutral-900/40 px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-neutral-300 no-underline transition-all duration-200 hover:border-red-500/60 hover:bg-red-950/20 hover:text-red-200 hover:shadow-[0_0_0_1px_rgba(239,68,68,0.14),0_0_18px_-4px_rgba(239,68,68,0.65),inset_0_0_12px_-4px_rgba(239,68,68,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 motion-safe:hover:-translate-y-0.5"
-        :class="url ? 'cursor-pointer' : 'cursor-default'">
-        <img v-if="!broken" :key="currentIcon" :src="iconPath(currentIcon)" :alt="''" width="14" height="14"
-            loading="lazy" decoding="async"
-            class="size-3.5 shrink-0 opacity-80 transition-all duration-200 group-hover/badge:opacity-100 group-hover/badge:brightness-125"
+        class="group/badge inline-flex items-center rounded-md border border-neutral-800/70 bg-neutral-900/40 font-mono uppercase tracking-[0.1em] text-neutral-300 no-underline transition-all duration-200 hover:border-red-500/60 hover:bg-red-950/20 hover:text-red-200 hover:shadow-[0_0_0_1px_rgba(239,68,68,0.14),0_0_18px_-4px_rgba(239,68,68,0.65),inset_0_0_12px_-4px_rgba(239,68,68,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 motion-safe:hover:-translate-y-0.5"
+        :class="[sizeClass, url ? 'cursor-pointer' : 'cursor-default']">
+        <img v-if="!broken" :key="currentIcon" :src="iconPath(currentIcon)" :alt="''" :width="iconSize"
+            :height="iconSize" loading="lazy" decoding="async" :class="[iconClass, 'shrink-0 opacity-80 transition-all duration-200 group-hover/badge:opacity-100 group-hover/badge:brightness-125']"
             @error="onIconError" />
 
         <svg v-else viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-            stroke-linejoin="round" class="size-3.5 shrink-0 text-red-400/90" aria-hidden="true">
+            stroke-linejoin="round" :class="[iconClass, 'shrink-0 text-red-400/90']" aria-hidden="true">
             <path d="m14.6 16.6 4.6-4.6-4.6-4.6L16 6l6 6-6 6zM9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6z" />
         </svg>
 
@@ -22,10 +21,20 @@ import { computed, ref, watch } from 'vue'
 import { stack } from '@/data/stack'
 import { iconPath } from '@/utils/iconPath'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
     name: string
     icon?: string
-}>()
+    size?: 'sm' | 'md'
+}>(), {
+    size: 'sm',
+})
+
+const sizeClass = computed(() => props.size === 'md'
+    ? 'gap-2 px-2.5 py-1.5 text-[13px]'
+    : 'gap-1.5 px-2 py-1 text-[10px]')
+
+const iconClass = computed(() => props.size === 'md' ? 'size-[18px]' : 'size-3.5')
+const iconSize = computed(() => props.size === 'md' ? 18 : 14)
 
 const FALLBACK_ICON = 'mdi:code-tags'
 

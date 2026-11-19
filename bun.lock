@@ -745,41 +745,41 @@
 
     "@tiptap/y-tiptap": ["@tiptap/y-tiptap@3.0.4", "", { "dependencies": { "lib0": "^0.2.100" }, "peerDependencies": { "prosemirror-model": "^1.7.1", "prosemirror-state": "^1.2.3", "prosemirror-view": "^1.9.10", "y-protocols": "^1.0.1", "yjs": "^13.5.38" } }, "sha512-I7NnntIPR9PgCuBEjZ0hco+eeLvTpMDnXxsyhwn8z7Se0/Ac6RIq903wn6KoMn7FRVXpTtXAfZphFtpErjabVw=="],
 
-    "@tsparticles/animation-utils": ["@tsparticles/animation-utils@4.3.2", "", { "peerDependencies": { "@tsparticles/engine": "4.3.2" } }, "sha512-x4i/F24myZsk/qJEkREbOpzoWJtAbW8cL0Pan0Y5SdmKkG0dyLHw/fTG2uttIA3eeXhPH8JN648pSZMvbNJItw=="],
+    "@tsparticles/animation-utils": ["@tsparticles/animation-utils@4.6.0", "", { "peerDependencies": { "@tsparticles/engine": "4.6.0" } }, "sha512-yo3chIyskIvGpdqzKuRzy0Q1lNksqd0LzuPNsskI23DP0pQ+G06TiI3ooGRG6+q+vsIvy298OcVE9UDOVXzqZw=="],
 
-    "@tsparticles/basic": ["@tsparticles/basic@4.3.2", "", { "dependencies": { "@tsparticles/engine": "4.3.2", "@tsparticles/plugin-blend": "4.3.2", "@tsparticles/plugin-hex-color": "4.3.2", "@tsparticles/plugin-hsl-color": "4.3.2", "@tsparticles/plugin-move": "4.3.2", "@tsparticles/plugin-rgb-color": "4.3.2", "@tsparticles/shape-circle": "4.3.2", "@tsparticles/updater-opacity": "4.3.2", "@tsparticles/updater-out-modes": "4.3.2", "@tsparticles/updater-paint": "4.3.2", "@tsparticles/updater-size": "4.3.2" } }, "sha512-8XTjwZqrxdfT1WUBvhjip1uksdeYBG0k0mr87vebIs7EwCSO//Rau1XYrHE69mSBwYvIqEhLNcwAixHbypG44Q=="],
+    "@tsparticles/basic": ["@tsparticles/basic@4.6.0", "", { "dependencies": { "@tsparticles/engine": "4.6.0", "@tsparticles/plugin-blend": "4.6.0", "@tsparticles/plugin-hex-color": "4.6.0", "@tsparticles/plugin-hsl-color": "4.6.0", "@tsparticles/plugin-move": "4.6.0", "@tsparticles/plugin-rgb-color": "4.6.0", "@tsparticles/shape-circle": "4.6.0", "@tsparticles/updater-opacity": "4.6.0", "@tsparticles/updater-out-modes": "4.6.0", "@tsparticles/updater-paint": "4.6.0", "@tsparticles/updater-size": "4.6.0" } }, "sha512-3GBa7RSHOxvFIiHLHt+OwI1OuBh0PPr5RND7ncb68VbV9H0n87dK4pKZ+ggcpkelou0V2Ch+XPzOCSsoT/7fPg=="],
 
-    "@tsparticles/canvas-utils": ["@tsparticles/canvas-utils@4.3.2", "", { "peerDependencies": { "@tsparticles/engine": "4.3.2" } }, "sha512-SN0O1sFhaCH5NfkZK9KawY9dK8YhiDqwPbqv7/Y9/oKmdreXQ2GSkaPOHOGmVDAkl3LYTI8Ip/JfNZaJ1GxDJQ=="],
+    "@tsparticles/canvas-utils": ["@tsparticles/canvas-utils@4.6.0", "", { "peerDependencies": { "@tsparticles/engine": "4.6.0" } }, "sha512-ocS7EG+itvs9GUpdUgd0dCFR7I2pzQXCWkxXYis1MeyBQ9WZArdtqLF8uiMtXOWXvvVKcfmDkPRT/7n+5hwvPg=="],
 
-    "@tsparticles/engine": ["@tsparticles/engine@4.3.2", "", {}, "sha512-k4U7uahhxt7bPjEPHu+qrJXjHRysy/QMN+2/KK4d0/V7CElt5/oeR+H9QB95Osy/PtUCCi6EH/LS7k0443qlJA=="],
+    "@tsparticles/engine": ["@tsparticles/engine@4.6.0", "", {}, "sha512-/c1R4s9BqQLeYXMYh2q0fzk2jZxkv2SlqA713FDr40BmgJhy3/ECaKUJNi22GiMmFSXiAGPzGWwB93k5BibmKw=="],
 
-    "@tsparticles/interaction-external-grab": ["@tsparticles/interaction-external-grab@4.3.2", "", { "dependencies": { "@tsparticles/canvas-utils": "4.3.2" }, "peerDependencies": { "@tsparticles/engine": "4.3.2", "@tsparticles/plugin-interactivity": "4.3.2" } }, "sha512-WITZJ4u36yPEcnVljpfWhMc8aJn07Zz8Eq7u5umERBTKF0QdLrMWseM3HgSv7AOV04fp86CDciVLOa2Ivdwcrw=="],
+    "@tsparticles/interaction-external-grab": ["@tsparticles/interaction-external-grab@4.6.0", "", { "dependencies": { "@tsparticles/canvas-utils": "4.6.0" }, "peerDependencies": { "@tsparticles/engine": "4.6.0", "@tsparticles/plugin-interactivity": "4.6.0" } }, "sha512-seigwg5PToam9AtvcMrLY8YfcVcGv2HV8LZKJUDRvMEwi/fET1oYH3c7UIuCPl4Vw3G1Vo6SR/ZgrYOEtW5ktQ=="],
 
-    "@tsparticles/interaction-particles-links": ["@tsparticles/interaction-particles-links@4.3.2", "", { "dependencies": { "@tsparticles/canvas-utils": "4.3.2" }, "peerDependencies": { "@tsparticles/engine": "4.3.2", "@tsparticles/plugin-interactivity": "4.3.2" } }, "sha512-h0bZcpj2tFItovtzCMyHCqu2Fhz+/N9oXQctvmD9sf7C7eya26ZsISEgPqqFIAvdwLYhmQTk5fns4d/6Y7yRWg=="],
+    "@tsparticles/interaction-particles-links": ["@tsparticles/interaction-particles-links@4.6.0", "", { "dependencies": { "@tsparticles/canvas-utils": "4.6.0" }, "peerDependencies": { "@tsparticles/engine": "4.6.0", "@tsparticles/plugin-interactivity": "4.6.0" } }, "sha512-W4UfB8OI3UmipsX79Tb/HiSnNQCveCqPRMW+2xypdGmyMeWE8f1DCxdK/zUcf1M/hrsHAbwzXXYP1h/TcnaywQ=="],
 
-    "@tsparticles/plugin-blend": ["@tsparticles/plugin-blend@4.3.2", "", { "peerDependencies": { "@tsparticles/engine": "4.3.2" } }, "sha512-5iUDwzvcOtiaFvsbL3y+UzneGrlNwITB8HlNCfjp675wrg9xh7ILHa3/ZYHii1qC8gkKNva0w2N+wET9n+XWBQ=="],
+    "@tsparticles/plugin-blend": ["@tsparticles/plugin-blend@4.6.0", "", { "peerDependencies": { "@tsparticles/engine": "4.6.0" } }, "sha512-no1EBayoglSzd2+/t5+epV1Y4YYvPyxdXiNtXcO5QBImeyeQZbnxBQTxZcQFMZpwPXyHq9pn8g4k53AGsi93Iw=="],
 
-    "@tsparticles/plugin-hex-color": ["@tsparticles/plugin-hex-color@4.3.2", "", { "peerDependencies": { "@tsparticles/engine": "4.3.2" } }, "sha512-uRNSHx/d3hByVYAwPHKKoKxy7s0QujhNUpsgDuL92JODKCjCFm8SudbkW3STSXVznhY5bCcu4iAF+7zKVgVXCg=="],
+    "@tsparticles/plugin-hex-color": ["@tsparticles/plugin-hex-color@4.6.0", "", { "peerDependencies": { "@tsparticles/engine": "4.6.0" } }, "sha512-hZ+Xgvylmx10TKjkcSjxpvTL9+BL7a4WFqxM2/WnvS+AnVjCRXjwgdM5+Jq/1T+LgICV9EDxjLk+UywInqy1ew=="],
 
-    "@tsparticles/plugin-hsl-color": ["@tsparticles/plugin-hsl-color@4.3.2", "", { "peerDependencies": { "@tsparticles/engine": "4.3.2" } }, "sha512-kvRux8WnToyy9Dr8ROYvNDnE0HPW5h7x3wBROOghlazGYvYPO4nJBFvcmvvISRF6Ghsm9bzY255Qun2vACv2tA=="],
+    "@tsparticles/plugin-hsl-color": ["@tsparticles/plugin-hsl-color@4.6.0", "", { "peerDependencies": { "@tsparticles/engine": "4.6.0" } }, "sha512-IiGxj9M4jF5IiO2uBrk9Opekperwb//4ziO6g/eHHzNnUDbFygMiJaKEXgY90arJ6EV5HL3j811o7euPXF8Pew=="],
 
-    "@tsparticles/plugin-interactivity": ["@tsparticles/plugin-interactivity@4.3.2", "", { "peerDependencies": { "@tsparticles/engine": "4.3.2" } }, "sha512-GIOiyrSn2Zf+cWxLPeUeYG4qjSeGzDcocbSiLcAaPPjZ5J+D0LOBsrrb6qvqMvUj0qCkjKF4cIf7OgznhkdZkw=="],
+    "@tsparticles/plugin-interactivity": ["@tsparticles/plugin-interactivity@4.6.0", "", { "peerDependencies": { "@tsparticles/engine": "4.6.0" } }, "sha512-MHButhaJSOUwEQoofbvOHZ2TCH9CWdQGQE863AJKJLR5R1rlcqdfOpudUADWZ1Keo4zvLBnnS9NkihiHdbRg6g=="],
 
-    "@tsparticles/plugin-move": ["@tsparticles/plugin-move@4.3.2", "", { "peerDependencies": { "@tsparticles/engine": "4.3.2" } }, "sha512-8nSDxWhxVWl9JzX/fSZwz5ZVzEMMFJLF3vizjfag2zE+jc4Nidfs9ZOPrD4yxpKSfZiv1ZwJpoOhT2ch4sVTug=="],
+    "@tsparticles/plugin-move": ["@tsparticles/plugin-move@4.6.0", "", { "peerDependencies": { "@tsparticles/engine": "4.6.0" } }, "sha512-BRWwHcQfVlEnPgXa3tBwi8YmcdN/u6PC1vJxP9y7Kiginm1ojR5Ye8ypHomFB17ZpU4qUpG8CnAurxXDz2rTTA=="],
 
-    "@tsparticles/plugin-rgb-color": ["@tsparticles/plugin-rgb-color@4.3.2", "", { "peerDependencies": { "@tsparticles/engine": "4.3.2" } }, "sha512-/4xZBlEWqqG7VscJzC2VimA62fxDboe4XO1+m8LeM2ytxrhEpNk14TeBJt+zCc8jBkFjpKOdmTZ0VYyuK4FtDQ=="],
+    "@tsparticles/plugin-rgb-color": ["@tsparticles/plugin-rgb-color@4.6.0", "", { "peerDependencies": { "@tsparticles/engine": "4.6.0" } }, "sha512-iHTXdUl6IcVvSD8A++JLBI0gDEAbd/00hyNuGSfRsXYDylsol1imTEcufYt+XxoFx87PEVgLE9/loAC8c7nZjg=="],
 
-    "@tsparticles/preset-links": ["@tsparticles/preset-links@4.3.2", "", { "dependencies": { "@tsparticles/basic": "4.3.2", "@tsparticles/engine": "4.3.2", "@tsparticles/interaction-particles-links": "4.3.2", "@tsparticles/plugin-interactivity": "4.3.2" } }, "sha512-Ax0DfCqnblzKAWXasaMJpXcYWlLoqS+M8FijweIny0/UqChIvNfYsPwsFLX26ySJO2a3qwFkVZPANGwnpnAARA=="],
+    "@tsparticles/preset-links": ["@tsparticles/preset-links@4.6.0", "", { "dependencies": { "@tsparticles/basic": "4.6.0", "@tsparticles/engine": "4.6.0", "@tsparticles/interaction-particles-links": "4.6.0", "@tsparticles/plugin-interactivity": "4.6.0" } }, "sha512-UFIiCwW+JcAxYpmmW8ASfi8tnf1Lmo0XOXRRiRscPqPUY2ZNiv4/KhJlY4/ZpIYSrHNuTBb15QWFXA1paZhUpg=="],
 
-    "@tsparticles/shape-circle": ["@tsparticles/shape-circle@4.3.2", "", { "peerDependencies": { "@tsparticles/engine": "4.3.2" } }, "sha512-IOStpEafsK9vIZsXtrO1zpqF3pW5ydstD8db4omioAnoYFfKwbgyfkQz9l4pDnJy8636RbnQNVbYGlyxKuJ0cw=="],
+    "@tsparticles/shape-circle": ["@tsparticles/shape-circle@4.6.0", "", { "peerDependencies": { "@tsparticles/engine": "4.6.0" } }, "sha512-L4jnc9PD+1wxjhgSLYadqu4Zw9PgPIpt+BVrj2Av85uhHvHLm0Fkm8Qq2Y4pzXghvFN29ls/9Mn0lpjN9JZ+gw=="],
 
-    "@tsparticles/updater-opacity": ["@tsparticles/updater-opacity@4.3.2", "", { "dependencies": { "@tsparticles/animation-utils": "4.3.2" }, "peerDependencies": { "@tsparticles/engine": "4.3.2" } }, "sha512-Mw4WN/E+ZQQkL683/oyLkebDMpSpbqDRgx2GhMqWOQNTDby5RYG6wSrq0cGtg0aLZmkoYDYLz5Al7wjPfX0/LA=="],
+    "@tsparticles/updater-opacity": ["@tsparticles/updater-opacity@4.6.0", "", { "dependencies": { "@tsparticles/animation-utils": "4.6.0" }, "peerDependencies": { "@tsparticles/engine": "4.6.0" } }, "sha512-s/ytCzYDGJ1XfN8YpEw8HL4rYfK9QtEfGkR/ZU0pZdZNLHsNkRBF6T6OIi7F4JpGfWfidjkackp/reA3YclsMA=="],
 
-    "@tsparticles/updater-out-modes": ["@tsparticles/updater-out-modes@4.3.2", "", { "peerDependencies": { "@tsparticles/engine": "4.3.2" } }, "sha512-lGiYbrFGaAmBakCrEf3Xq5W+LzDkvfINav0MGxCe/acf7u3yvjOUkVH0Co1zc/ju43nU5U2ZO88Anqk4xKtoPA=="],
+    "@tsparticles/updater-out-modes": ["@tsparticles/updater-out-modes@4.6.0", "", { "peerDependencies": { "@tsparticles/engine": "4.6.0" } }, "sha512-boiwGigyDhpyZa6jBWWv0LZ686aZG61osgOX2WpuPYIIE9s8THvUEUTbj5BpEzbMk7MKgTcrBnQ1jnbq+5d0Kg=="],
 
-    "@tsparticles/updater-paint": ["@tsparticles/updater-paint@4.3.2", "", { "peerDependencies": { "@tsparticles/engine": "4.3.2" } }, "sha512-cp020EtLL0zjsILL1w07r8n8wmwzziuHwtQ0GqGaGq+SikrdoK6yT/sXbyAylJqDypNaloVy3NZMq4wNQtxLOg=="],
+    "@tsparticles/updater-paint": ["@tsparticles/updater-paint@4.6.0", "", { "peerDependencies": { "@tsparticles/engine": "4.6.0" } }, "sha512-NfKrVhABq1vSEPlpIPe02q5M+JJ2GzOqOKdFgyuVfAhAKcoh3KdgwwhBdVaK13AkMXjO6Q4/93UWTV8wvKHrgA=="],
 
-    "@tsparticles/updater-size": ["@tsparticles/updater-size@4.3.2", "", { "dependencies": { "@tsparticles/animation-utils": "4.3.2" }, "peerDependencies": { "@tsparticles/engine": "4.3.2" } }, "sha512-U7YtYqH0MvALOS4Nr33soOFJ63n8qS9Xujl9BcNZnbmRBf4xgOnTC1TztMvGO19GANTBwq4QKsKQiwFlwAk4qw=="],
+    "@tsparticles/updater-size": ["@tsparticles/updater-size@4.6.0", "", { "dependencies": { "@tsparticles/animation-utils": "4.6.0" }, "peerDependencies": { "@tsparticles/engine": "4.6.0" } }, "sha512-Irm8n2T/hOO/BqUTyIP8FBanZ4H38en3L1Toj7vdTDq67Q2C1W7r46G4oWi8qFTo6tyzMToWj+9idZ+xtL+K8Q=="],
 
     "@tybys/wasm-util": ["@tybys/wasm-util@0.10.3", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-F3fo1MYrRJYL3zER0OUOmkutjr1Vp23m7OsSgp7nq4SP6OqX6C/56XFIPAl5bt3zaBRjmW7SGz3u/6LwFpYcOg=="],
 

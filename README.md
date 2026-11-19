@@ -1,6 +1,6 @@
 # MerVik — Сайт-портфолио и PDF-резюме
 
-Портфолио веб-разработчика MerVik (Boris Stepanenko). Одностраничный сайт на **Nuxt 4** с тёмной темой, красными акцентами, анимированным фоном-«созвездием», галереей скриншотов проектов и печатными резюме RU/EN, которые генерируются в **PDF** из тех же данных.
+Портфолио веб-разработчика MerVik (Boris Stepanenko). Одностраничный сайт на **Nuxt 4** с тёмной темой, красными акцентами, сдержанными код-водяными знаками и лёгким фоном-«созвездием», галереей скриншотов проектов и печатными резюме RU/EN, которые генерируются в **PDF** из тех же данных.
 
 **Живая версия:** [mervik.ru](https://mervik.ru/)
 
@@ -13,10 +13,10 @@
 - [tailwind-variants](https://www.tailwind-variants.org) — управление вариантами классов
 - [@nuxtjs/i18n](https://i18n.nuxtjs.org) — русский и английский
 - [@nuxtjs/seo](https://nuxtseo.com) — sitemap, robots, Open Graph
+- [tsParticles](https://particles.js.org/) — лёгкий фон «созвездие»
 - [puppeteer-core](https://pptr.dev/) + локальный Chrome — генерация PDF-резюме
 - [axe-core](https://github.com/dequelabs/axe-core) — аудит доступности
 - [gh-pages](https://github.com/tschaub/gh-pages) — деплой на GitHub Pages
-- [tsParticles](https://particles.js.org/) — фон «созвездие»
 - **Inter** (гротеск для текста) + **DM Mono** (акценты) + **Bebas Neue** (дисплейные заголовки)
 
 ## Возможности
@@ -87,14 +87,14 @@ content/
 app/
   assets/css/main.css      — шрифты, тема Tailwind, reveal/spotlight, reduced-motion
   components/
-    shared/                — Hero, Background, LanguageToggle, SectionNav
+    shared/                — Hero, Background, BackgroundCode, LanguageToggle, SectionNav
     about/                 — «Обо мне»: текст + сетка фокусов
     experience/            — сетка проектов, карточка, превью-браузер, лайтбокс
     stack/                 — информационный список стека
     contacts/              — контакты
     resume/                — секция резюме
   composables/
-    useParticles.ts        — tsParticles-фон
+    useParticles.ts        — tsParticles-фон «созвездие»
     useReveal.ts           — reveal с динамическими карточками
     useRichText.ts         — подсветка терминов
   data/

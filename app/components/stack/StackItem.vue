@@ -10,7 +10,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5">
-            <TechBadge v-for="tech in item.items" :key="tech.name" :name="tech.name" :icon="tech.icon" />
+            <TechBadge v-for="tech in item.items" :key="tech.name" :name="tech.name" :icon="tech.icon" size="md" />
         </div>
     </div>
 </template>

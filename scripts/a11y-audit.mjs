@@ -115,14 +115,6 @@ async function checkReducedMotion(page, url) {
     const hiddenReveals = reveals.filter((el) => getComputedStyle(el).opacity !== '1').length
     out.push(`reveal: ${reveals.length - hiddenReveals}/${reveals.length} видимы сразу`)
 
-    // keyframe-анимации должны быть отключены
-    const blob = document.querySelector('.animate-blob, .animate-blob-delayed')
-    if (blob) {
-      out.push(`blob animation-name: ${getComputedStyle(blob).animationName}`)
-    }
-
-    // particles: движение отключается опцией move.enable=false —
-    // проверяем, что канвас не анимируется запросами rAF подряд
     const smooth = getComputedStyle(document.documentElement).scrollBehavior
     out.push(`scroll-behavior: ${smooth}`)
 
