@@ -1,17 +1,28 @@
 <template>
-    <a :href="href" target="_blank" rel="noopener"
-        class="contact-link flex items-center gap-3 p-4 border border-neutral-800 hover:border-red-600/50 hover:bg-neutral-900/50 transition-all duration-200 group backdrop-blur-xl">
-        <span class="text-red-500 leading-none">
-            <component :is="icon" />
+    <a :href="href" :target="isExternal ? '_blank' : undefined" :rel="isExternal ? 'noopener noreferrer' : undefined"
+        class="contact-link spotlight group flex items-center gap-3 rounded-xl border border-neutral-800 bg-neutral-950/60 p-4 backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-red-700/60 hover:bg-neutral-900/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950"
+        @pointermove="moveSpotlight">
+        <span
+            class="relative z-10 grid size-9 shrink-0 place-items-center rounded-lg border border-red-900/40 bg-red-950/25 text-red-400 transition-colors duration-300 group-hover:border-red-700/60 group-hover:text-red-300">
+            <component :is="icon" class="size-4" />
         </span>
-        <span class="group-hover:text-white transition-colors duration-200 text-sm md:text-base">{{ text }}</span>
+        <span class="relative z-10 min-w-0 flex-1 truncate text-sm text-neutral-300 transition-colors duration-200 group-hover:text-white md:text-[15px]">
+            {{ text }}
+        </span>
+        <span
+            class="relative z-10 font-mono text-[10px] text-neutral-400 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-red-400"
+            aria-hidden="true">↗</span>
     </a>
 </template>
 
 <script lang="ts" setup>
-defineProps<{
+import { moveSpotlight } from '@/utils/spotlight'
+
+const props = defineProps<{
     href: string
     text: string
     icon: Component
 }>()
+
+const isExternal = computed(() => /^https?:/i.test(props.href))
 </script>

@@ -56,7 +56,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="https://mervik.ru/" target="_blank" rel="noopener noreferrer"
+                            <a href="/" target="_blank" rel="noopener noreferrer"
                                 class="flex items-center gap-2.5 text-neutral-700 transition-colors hover:text-red-700">
                                 <span class="shrink-0 leading-none text-red-600">
                                     <SiteIcon class="h-4 w-4" />
@@ -138,9 +138,7 @@
 </template>
 
 <script setup lang="ts">
-import { NAME, PHOTO } from '@/data/resume'
-import { resume as resumeEn } from '@/data/resume.en'
-import { resume as resumeRu } from '@/data/resume.ru'
+import { NAME, PHOTO, resumeEn, resumeRu } from '@/data/resume'
 import { experience } from '@/data/experience'
 import { stack } from '@/data/stack'
 import { GITHUB, MAIL, TELEGRAM } from '@/data/contacts'

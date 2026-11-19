@@ -1,53 +1,76 @@
 <template>
-    <article :class="card({ commercial: isCommercial })">
-        <!-- Accent -->
-        <div
-            class="absolute inset-0 bg-linear-to-br from-red-600/5 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-
+    <article :data-project="item.slug" :class="card({ commercial: isCommercial })" :style="[revealStyle, { viewTransitionName: `project-card-${stableIndex}` }]" @pointermove="moveSpotlight"
+        @pointerenter="hovered = true" @pointerleave="hovered = false" @focusin="focused = true"
+        @focusout="onFocusOut">
         <div :class="topLine({ commercial: isCommercial })" />
 
-        <!-- Image -->
-        <div v-if="item.image" :class="imageWrapper">
-            <div v-if="!imgFailed" class="relative aspect-video md:aspect-auto md:h-full w-full overflow-hidden">
-                <div v-if="!imgLoaded" class="absolute inset-0 motion-safe:animate-pulse" />
-
-                <img :src="item.image" :alt="item.company[locale]" loading="lazy" decoding="async"
-                    referrerpolicy="no-referrer" :class="[
-                        'h-full w-full object-contain md:object-cover',
-                        imgLoaded ? 'opacity-100' : 'opacity-0',
-                    ]" @load="imgLoaded = true" @error="imgFailed = true" />
-            </div>
-
-            <div v-else
-                class="flex aspect-video md:aspect-auto md:h-full w-full items-center justify-center bg-linear-to-br from-neutral-900 via-neutral-950 to-red-950/30">
-                <span class="font-display text-2xl md:text-3xl tracking-widest text-neutral-600">
-                    {{ initials }}
-                </span>
-            </div>
-
-            <div
-                class="absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-950/15 to-transparent md:bg-linear-to-l md:from-neutral-950/40 md:via-transparent md:to-transparent pointer-events-none" />
+        <!-- Preview -->
+        <div class="relative shrink-0 p-3 pb-0">
+            <ProjectPreview :project="item" :autoplay="autoplay" :expanded="wide"
+                @open="$emit('openShot', item, $event)" />
         </div>
 
         <!-- Content -->
-        <div class="relative p-4 sm:p-5 md:p-7 md:flex-1 md:min-w-0" :class="expanded && 'md:pr-32'">
+        <div class="relative z-10 flex min-w-0 flex-1 flex-col p-4 sm:p-5 md:p-6">
             <!-- Meta -->
-            <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                <p class="uppercase text-[10px] sm:text-xs tracking-[0.25em] text-red-500 font-mono">
-                    {{ item.period[locale] }}
-                </p>
+            <p class="font-mono uppercase text-[10px] sm:text-[11px] tracking-[0.22em] text-red-500">
+                {{ item.period[locale] }}
+            </p>
 
+            <!-- Title -->
+            <h3 class="mt-3 text-balance font-display text-2xl leading-none tracking-wide text-neutral-100 md:text-[27px]">
+                {{ item.company[locale] }}
+            </h3>
+
+            <p class="mt-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-neutral-300">
+                {{ item.role[locale] }}
+            </p>
+
+            <!-- Description -->
+            <div class="relative mt-3" :class="wide ? 'max-w-4xl' : ''">
+                <div ref="textEl" class="experience-description text-pretty text-[13px] md:text-sm leading-relaxed text-neutral-300"
+                    :class="!isExpanded ? 'line-clamp-3' : ''"
+                    :style="{ maxHeight: isExpanded ? fullHeight + 'px' : collapsedHeight + 'px' }">
+                    {{ item.description[locale] }}
+                </div>
+            </div>
+
+            <button v-if="needsToggle || isExpanded" type="button" :aria-expanded="isExpanded" :class="toggleButton()" @click="toggle">
+                {{ isExpanded ? t('experience.showLess') : t('experience.showMore') }}
+
+                <ChevronDownIcon :class="chevron({ expanded: isExpanded })" class="size-3.5" />
+            </button>
+
+            <!-- Tech -->
+            <div v-if="item.tech.length" class="mt-3.5 flex flex-wrap gap-1.5">
+                <TechBadge v-for="tech in item.tech" :key="tech" :name="tech" />
+            </div>
+
+            <!-- Footer: links + status badges -->
+            <div class="mt-auto flex flex-wrap items-center justify-between gap-2 pt-5">
                 <div class="flex flex-wrap items-center gap-2">
-                    <!-- Commercial -->
-                    <span v-if="item.commercial" :class="commercialBadge()" role="note"
+                    <a v-if="item.github" :href="item.github" target="_blank" rel="noopener noreferrer"
+                        :class="linkButton({ kind: 'github' })">
+                        <GithubIcon class="size-4" />
+                        {{ t('experience.github') }}
+                    </a>
+
+                    <a v-if="item.website" :href="item.website" target="_blank" rel="noopener noreferrer"
+                        :class="linkButton({ kind: 'website' })">
+                        <SiteIcon class="size-4" />
+                        {{ t('experience.openSite') }}
+                    </a>
+                </div>
+
+                <div v-if="item.commercial || item.status" class="flex flex-wrap items-center gap-1.5">
+                    <span v-if="item.commercial" :class="badge({ tone: 'commercial' })" role="note"
                         :aria-label="t('experience.commercial')">
-                        <BriefcaseIcon />
+                        <BriefcaseIcon class="size-3" />
                         {{ t('experience.commercial') }}
                     </span>
 
-                    <!-- Status -->
                     <div v-if="item.status" :class="statusClasses.badge" role="status" :aria-label="statusLabel">
-                        <span class="relative flex h-2 w-2">
+                        <span class="relative flex h-1.5 w-1.5">
                             <span :class="statusClasses.ping" />
                             <span :class="statusClasses.dot" />
                         </span>
@@ -58,45 +81,6 @@
                     </div>
                 </div>
             </div>
-
-            <!-- Role -->
-            <h3 class="mt-3 font-display tracking-wide text-xl md:text-2xl text-neutral-100 leading-none">
-                {{ item.role[locale] }}
-            </h3>
-
-            <!-- Company -->
-            <p class="mt-2 text-lg sm:text-xl text-neutral-200 font-mono">
-                {{ item.company[locale] }}
-            </p>
-
-            <!-- Description -->
-            <p ref="textEl"
-                class="experience-description mt-2 text-[11px] sm:text-[13px] md:text-[15px] leading-relaxed text-neutral-200"
-                :class="{ 'is-collapsed': !expanded }">
-                {{ item.description[locale] }}
-            </p>
-
-            <!-- Toggle -->
-            <button v-if="needsToggle" type="button" :aria-expanded="expanded" :class="toggleButton()" @click="toggle">
-                {{ expanded ? t('experience.showLess') : t('experience.showMore') }}
-
-                <ChevronDownIcon :class="chevron({ expanded })" />
-            </button>
-
-            <!-- Links -->
-            <div class="flex flex-wrap items-center gap-3 mt-7">
-                <a v-if="item.github" :href="item.github" target="_blank" rel="noopener noreferrer"
-                    :class="linkButton({ kind: 'github' })">
-                    <GithubIcon />
-                    {{ t('experience.github') }}
-                </a>
-
-                <a v-if="item.website" :href="item.website" target="_blank" rel="noopener noreferrer"
-                    :class="linkButton({ kind: 'website' })">
-                    <SiteIcon />
-                    {{ t('experience.openSite') }}
-                </a>
-            </div>
         </div>
     </article>
 </template>
@@ -104,6 +88,7 @@
 <script setup lang="ts">
 import {
     computed,
+    nextTick,
     onBeforeUnmount,
     onMounted,
     ref,
@@ -113,18 +98,56 @@ import {
 import { tv } from 'tailwind-variants'
 
 import type { Experience } from '@/data/experience'
+import { moveSpotlight } from '@/utils/spotlight'
 
 import GithubIcon from '../icons/GithubIcon.vue'
 import SiteIcon from '../icons/SiteIcon.vue'
 import ChevronDownIcon from '../icons/ChevronDownIcon.vue'
 import BriefcaseIcon from '../icons/BriefcaseIcon.vue'
+import ProjectPreview from './ProjectPreview.vue'
+import TechBadge from '../shared/TechBadge.vue'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
     item: Experience
+    index?: number
+    stableIndex?: number
+    expanded?: boolean
+    wide?: boolean
+}>(), {
+    index: 0,
+    stableIndex: 0,
+    expanded: false,
+    wide: false,
+})
+
+const emit = defineEmits<{
+    (e: 'openShot', item: Experience, index: number): void
+    (e: 'toggle'): void
 }>()
 
 const { t, locale } = useI18n()
+
 const isCommercial = computed(() => props.item.commercial === true)
+const isExpanded = computed(() => props.expanded)
+
+const revealStyle = computed(() => ({
+    '--reveal-delay': `${Math.min(props.index, 6) * 70}ms`,
+}))
+
+/* -------------------------------------------------------------------------- */
+/* Autoplay on card hover / focus                                             */
+/* -------------------------------------------------------------------------- */
+
+const hovered = ref(false)
+const focused = ref(false)
+const autoplay = computed(() => hovered.value || focused.value)
+
+function onFocusOut(event: FocusEvent) {
+    const next = event.relatedTarget as Node | null
+    if (!next || !(event.currentTarget as HTMLElement).contains(next)) {
+        focused.value = false
+    }
+}
 
 /* -------------------------------------------------------------------------- */
 /* Card                                                                       */
@@ -132,40 +155,26 @@ const isCommercial = computed(() => props.item.commercial === true)
 
 const card = tv({
     base: [
-        'group relative overflow-hidden rounded-2xl border',
+        'group reveal spotlight relative flex flex-col overflow-hidden rounded-2xl border',
         'bg-neutral-950/80 backdrop-blur-xl',
-        'transition-all duration-300',
-        'motion-safe:hover:-translate-y-1',
-        'md:flex md:flex-row-reverse',
+        'transition-[transform,border-color,box-shadow] duration-300',
+        'motion-safe:hover:-translate-y-0.5',
     ].join(' '),
 
     variants: {
         commercial: {
-            true: [
-                'border-amber-500/40',
-                'hover:border-amber-400/70',
-                'hover:shadow-[0_0_45px_rgba(245,158,11,0.18)]',
-            ].join(' '),
-
-            false: [
-                'border-red-950/60',
-                'hover:border-red-700/50',
-                'hover:shadow-[0_0_40px_rgba(220,38,38,0.15)]',
-            ].join(' '),
+            true: 'border-amber-500/25 hover:border-amber-400/50 hover:shadow-[0_0_45px_rgba(245,158,11,0.10)]',
+            false: 'border-neutral-800/80 hover:border-red-800/60 hover:shadow-[0_0_40px_rgba(220,38,38,0.10)]',
         },
     },
 })
 
 const topLine = tv({
-    base: [
-        'absolute top-0 left-0 h-px w-full',
-        'bg-linear-to-r from-transparent to-transparent',
-    ].join(' '),
-
+    base: 'absolute top-0 left-0 z-20 h-px w-full bg-linear-to-r from-transparent to-transparent',
     variants: {
         commercial: {
-            true: 'via-amber-400/70',
-            false: 'via-red-600/60',
+            true: 'via-amber-400/60',
+            false: 'via-red-600/50',
         },
     },
 })
@@ -174,23 +183,21 @@ const topLine = tv({
 /* Badges                                                                     */
 /* -------------------------------------------------------------------------- */
 
-const commercialBadge = tv({
-    base: [
-        'inline-flex shrink-0 items-center gap-1.5',
-        'rounded-xl border border-amber-400/40',
-        'bg-amber-400/10 px-3 py-1.5',
-        'font-mono text-[10px] sm:text-[11px]',
-        'uppercase tracking-[0.18em]',
-        'text-amber-300',
-    ].join(' '),
+const badge = tv({
+    base: 'inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2 py-1 font-mono text-[8px] sm:text-[8.5px] uppercase tracking-[0.16em]',
+    variants: {
+        tone: {
+            commercial: 'border-amber-400/30 bg-amber-400/10 text-amber-300/90',
+        },
+    },
 })
 
 const status = tv({
     slots: {
-        badge: 'shrink-0 inline-flex items-center gap-2 rounded-xl border px-3 py-1.5',
-        ping: 'absolute inline-flex h-full w-full motion-safe:animate-ping rounded-full opacity-75',
-        dot: 'relative inline-flex h-2 w-2 rounded-full',
-        label: 'font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em]',
+        badge: 'shrink-0 inline-flex items-center gap-1.5 rounded-md border px-2 py-1',
+        ping: 'absolute inline-flex h-full w-full motion-safe:animate-ping rounded-full opacity-70',
+        dot: 'relative inline-flex h-1.5 w-1.5 rounded-full',
+        label: 'font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em]',
     },
 
     variants: {
@@ -267,7 +274,7 @@ const statusLabel = computed(() => {
 
 const statusClasses = computed(() => {
     const slots = status({
-        status: props.item.status,
+        status: props.item.status || undefined,
     })
 
     return {
@@ -279,7 +286,7 @@ const statusClasses = computed(() => {
 })
 
 /* -------------------------------------------------------------------------- */
-/* Links                                                                      */
+/* Links / toggle                                                             */
 /* -------------------------------------------------------------------------- */
 
 const linkButton = tv({
@@ -299,7 +306,7 @@ const linkButton = tv({
                 'border-neutral-800',
                 'bg-neutral-900/60',
                 'text-neutral-200',
-                'hover:border-red-800',
+                'hover:-translate-y-0.5 hover:border-red-800',
                 'hover:text-red-400',
             ].join(' '),
 
@@ -307,21 +314,17 @@ const linkButton = tv({
                 'border-red-800',
                 'bg-red-800/20',
                 'text-red-400',
-                'hover:border-red-600',
+                'hover:-translate-y-0.5 hover:border-red-600',
                 'hover:bg-red-800/40',
             ].join(' '),
         },
     },
 })
 
-/* -------------------------------------------------------------------------- */
-/* Toggle                                                                     */
-/* -------------------------------------------------------------------------- */
-
 const toggleButton = tv({
     base: [
-        'mt-2 inline-flex items-center gap-1.5',
-        'rounded-lg text-sm text-red-400',
+        'mt-1.5 inline-flex w-fit items-center gap-1 py-0.5',
+        'font-mono text-xs uppercase tracking-[0.14em] text-red-400',
         'transition-colors duration-200',
         'hover:text-red-300',
         'focus-visible:outline-none',
@@ -333,8 +336,7 @@ const toggleButton = tv({
 })
 
 const chevron = tv({
-    base: 'transition-transform duration-200',
-
+    base: 'transition-transform duration-300',
     variants: {
         expanded: {
             true: 'rotate-180',
@@ -344,156 +346,77 @@ const chevron = tv({
 })
 
 /* -------------------------------------------------------------------------- */
-/* Image                                                                      */
-/* -------------------------------------------------------------------------- */
-
-const imgFailed = ref(false)
-const imgLoaded = ref(false)
-
-const imageWrapper = computed(() => {
-    const base =
-        'relative overflow-hidden w-full aspect-video md:aspect-auto transition-all duration-300 ease-out'
-
-    if (!expanded.value) {
-        return `${base} md:w-2/5 md:shrink-0 md:h-full`
-    }
-
-    return [
-        base,
-        'md:absolute',
-        'md:inset-y-4',
-        'md:right-4',
-        'md:h-24',
-        'md:w-24',
-        'md:shrink-0',
-        'md:overflow-hidden',
-        'md:rounded-2xl',
-        'md:border',
-        'md:border-red-800/40',
-        'md:shadow-lg',
-        'md:z-10',
-    ].join(' ')
-})
-
-/* -------------------------------------------------------------------------- */
 /* Description                                                                */
 /* -------------------------------------------------------------------------- */
 
-const expanded = ref(false)
+const needsToggle = ref(false)
 
 const textEl = ref<HTMLElement | null>(null)
 
-const needsToggle = ref(false)
+const collapsedHeight = ref(0)
+const fullHeight = ref(0)
 
-let resizeObserver: ResizeObserver | null = null
-
-function checkOverflow() {
+function measure() {
     const el = textEl.value
-
     if (!el) return
 
     const styles = window.getComputedStyle(el)
-
     const lineHeight = Number.parseFloat(styles.lineHeight)
 
-    if (!Number.isFinite(lineHeight) || lineHeight <= 0) {
-        needsToggle.value = el.scrollHeight > el.clientHeight + 1
-        return
-    }
+    const line = Number.isFinite(lineHeight) && lineHeight > 0 ? lineHeight : 22
 
-    const threeLinesHeight = lineHeight * 3
-
-    needsToggle.value = el.scrollHeight > threeLinesHeight + 1
+    collapsedHeight.value = Math.ceil(line * 3)
+    fullHeight.value = Math.max(el.scrollHeight, collapsedHeight.value)
+    needsToggle.value = fullHeight.value > collapsedHeight.value + 1
 }
 
 function toggle() {
-    if (!needsToggle.value) return
-
-    expanded.value = !expanded.value
+    if (!needsToggle.value && !isExpanded.value) return
+    emit('toggle')
 }
 
-/* -------------------------------------------------------------------------- */
-/* Lifecycle                                                                  */
-/* -------------------------------------------------------------------------- */
+let resizeTimer = 0
 
-onMounted(() => {
-    checkOverflow()
+function onResize() {
+    window.clearTimeout(resizeTimer)
+    resizeTimer = window.setTimeout(measure, 120)
+}
 
-    if (
-        textEl.value &&
-        typeof ResizeObserver !== 'undefined'
-    ) {
-        resizeObserver = new ResizeObserver(() => {
-            checkOverflow()
-        })
+onMounted(async () => {
+    measure()
+    await nextTick()
+    measure()
 
-        resizeObserver.observe(textEl.value)
+    if (document.fonts?.ready) {
+        document.fonts.ready.then(measure).catch(() => {})
     }
+
+    window.addEventListener('resize', onResize)
 })
 
 onBeforeUnmount(() => {
-    resizeObserver?.disconnect()
-    resizeObserver = null
+    window.clearTimeout(resizeTimer)
+    window.removeEventListener('resize', onResize)
 })
-
-/* -------------------------------------------------------------------------- */
-/* Locale                                                                     */
-/* -------------------------------------------------------------------------- */
 
 watch(locale, () => {
-    expanded.value = false
-
-    requestAnimationFrame(() => {
-        checkOverflow()
-    })
+    nextTick(measure)
 })
 
-/* -------------------------------------------------------------------------- */
-/* Initials                                                                   */
-/* -------------------------------------------------------------------------- */
+watch(() => props.item.description, () => nextTick(measure))
 
-const initials = computed(() => {
-    const name = props.item.company[locale.value]
-
-    const words = name
-        .replace(/[«»"'()]/g, '')
-        .split(/\s+/)
-        .filter(Boolean)
-
-    const letters = words
-        .map(word => word[0])
-        .filter(
-            char =>
-                char &&
-                /[\p{L}\p{N}]/u.test(char),
-        )
-        .slice(0, 2)
-
-    return letters.join('').toUpperCase()
+watch(() => props.expanded, async () => {
+    await nextTick()
+    measure()
 })
 </script>
 
 <style scoped>
 .experience-description {
     overflow: hidden;
-    max-height: 60em;
-
-    transition:
-        max-height 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition: max-height 380ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.experience-description.is-collapsed {
-    max-height: 4.875em;
-
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
-}
-
-/*
- * Respect reduced-motion preferences.
- */
 @media (prefers-reduced-motion: reduce) {
     .experience-description {
         transition: none;

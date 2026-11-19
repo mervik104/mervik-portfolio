@@ -1,0 +1,46 @@
+{
+  "daregames": [
+    "/projects/daregames/1.webp",
+    "/projects/daregames/2.webp",
+    "/projects/daregames/3.webp",
+    "/projects/daregames/4.webp"
+  ],
+  "dropchat": [
+    "/projects/dropchat/1.webp",
+    "/projects/dropchat/2.webp"
+  ],
+  "freshcheck": [
+    "/projects/freshcheck/0.png",
+    "/projects/freshcheck/1.webp",
+    "/projects/freshcheck/2.webp",
+    "/projects/freshcheck/3.webp",
+    "/projects/freshcheck/4.webp",
+    "/projects/freshcheck/5.webp",
+    "/projects/freshcheck/6.webp",
+    "/projects/freshcheck/7.webp",
+    "/projects/freshcheck/8.webp"
+  ],
+  "nekrasovsky": [
+    "/projects/nekrasovsky/1.webp",
+    "/projects/nekrasovsky/2.webp",
+    "/projects/nekrasovsky/3.webp",
+    "/projects/nekrasovsky/4.webp",
+    "/projects/nekrasovsky/5.webp",
+    "/projects/nekrasovsky/6.webp"
+  ],
+  "nuxtgram": [
+    "/projects/nuxtgram/1.webp",
+    "/projects/nuxtgram/2.webp",
+    "/projects/nuxtgram/3.webp",
+    "/projects/nuxtgram/4.webp",
+    "/projects/nuxtgram/5.webp",
+    "/projects/nuxtgram/6.webp",
+    "/projects/nuxtgram/7.webp",
+    "/projects/nuxtgram/8.webp",
+    "/projects/nuxtgram/9.webp"
+  ],
+  "portfolio": [
+    "/projects/portfolio/1.webp",
+    "/projects/portfolio/2.webp"
+  ]
+}

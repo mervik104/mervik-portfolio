@@ -1,31 +1,29 @@
 <template>
-    <div class="stack-item group relative">
-        <h3
-            class="font-mono text-red-500 text-sm uppercase tracking-widest mb-3 group-hover:opacity-100 transition-opacity duration-200">
-            {{ t(`stack.categories.${item.key}`) }}
-        </h3>
-
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <div v-for="tech in item.items" :key="tech.name" class="flex items-center gap-2">
-                <img :src="iconPath(tech.icon)" :alt="tech.name" class="w-5 h-5 shrink-0" loading="lazy" />
-                <span class="font-display tracking-widest text-base md:text-lg text-white">
-                    {{ tech.name }}
-                </span>
-            </div>
+    <div class="stack-item group">
+        <div class="relative mb-3 w-fit pb-1.5">
+            <h3
+                class="font-mono text-red-500 text-[10px] md:text-[11px] uppercase tracking-[0.22em] transition-colors duration-300">
+                {{ item.label[locale] }}
+            </h3>
+            <span aria-hidden="true"
+                class="absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-red-500/80 shadow-[0_0_8px_rgba(239,68,68,0.9)] transition-transform duration-300 ease-out group-hover:scale-x-100" />
         </div>
 
-        <div class="absolute -bottom-2 left-0 h-px w-0 bg-red-600/60 group-hover:w-full transition-all duration-300" />
+        <div class="flex flex-wrap items-center gap-1.5">
+            <TechBadge v-for="tech in item.items" :key="tech.name" :name="tech.name" :icon="tech.icon" />
+        </div>
     </div>
 </template>
 
 <script lang="ts" setup>
-import { iconPath } from '@/utils/iconPath'
+import TechBadge from '../shared/TechBadge.vue'
 
-const { t } = useI18n()
+const { locale } = useI18n()
 
 defineProps<{
     item: {
         key: string
+        label: { ru: string; en: string }
         items: { name: string; icon: string }[]
     }
 }>()

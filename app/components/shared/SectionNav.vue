@@ -5,7 +5,7 @@
             class="group relative flex items-center py-0.5" :aria-current="active === section.id ? 'true' : undefined"
             @click.prevent="scrollTo(section.id)">
             <span class="pointer-events-none absolute right-4 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.2em] transition-opacity duration-200 opacity-0 group-hover:opacity-100"
-                :class="active === section.id ? 'text-red-500' : 'text-neutral-400'">
+                :class="active === section.id ? 'text-red-500' : 'text-neutral-300'">
                 {{ section.label }}
             </span>
             <span class="block h-2 w-2 rounded-full bg-neutral-700 transition-all duration-300 group-hover:bg-red-500"

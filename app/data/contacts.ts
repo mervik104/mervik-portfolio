@@ -1,6 +1,8 @@
-export const TELEGRAM = 'https://t.me/mervik104'
-export const GITHUB = 'https://github.com/mervik104'
-export const MAIL = 'mailto:mervik104@gmail.com'
-export const VK = 'https://vk.ru/mervik4'
-export const DISCORD = 'https://discord.com/users/1107601009032843364'
-export const NUXTGRAM = 'https://nuxtgram.mervik.ru/#/profile/mervik'
+import { content } from './content'
+
+export const TELEGRAM = content.contacts.telegram
+export const GITHUB = content.contacts.github
+export const MAIL = content.contacts.mail
+export const VK = content.contacts.vk
+export const DISCORD = content.contacts.discord
+export const NUXTGRAM = content.contacts.nuxtgram

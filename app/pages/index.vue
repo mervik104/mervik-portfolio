@@ -23,14 +23,13 @@
       <div id="hero">
         <Hero />
       </div>
-      <Contacts />
       <div id="about">
         <About />
       </div>
       <div id="stack">
         <Stack />
       </div>
-      <div id="experience">
+      <div id="projects">
         <Experience />
       </div>
 
@@ -65,142 +64,21 @@ const navSections = computed(() => [
   { id: 'hero', label: t('nav.hero') },
   { id: 'about', label: t('nav.about') },
   { id: 'stack', label: t('nav.stack') },
-  { id: 'experience', label: t('nav.experience') },
+  { id: 'projects', label: t('nav.projects') },
   { id: 'contacts', label: t('nav.contacts') },
 ])
 
-useHead({
-  htmlAttrs: computed(() => ({ lang: locale.value })),
-  title: computed(() => t('meta.title')),
+useHead(() => ({
+  htmlAttrs: { lang: locale.value },
+  title: t('meta.title'),
   meta: [
-    { name: 'theme-color', content: '#0B0B0B'},
-    { name: 'description', content: computed(() => t('meta.description')) },
-    { property: 'og:title', content: computed(() => t('meta.ogTitle')) },
-    { property: 'og:description', content: computed(() => t('meta.ogDescription')) },
+    { name: 'theme-color', content: '#0B0B0B' },
+    { name: 'description', content: t('meta.description') },
+    { property: 'og:title', content: t('meta.ogTitle') },
+    { property: 'og:description', content: t('meta.ogDescription') },
     { property: 'og:image', content: '/mervik.jpg' },
     { property: 'og:url', content: 'https://mervik.ru/' },
     { name: 'twitter:card', content: 'summary_large_image' }
   ]
-})
-
+}))
 </script>
-
-<style>
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
-@keyframes float {
-
-  0%,
-  100% {
-    transform: translateY(0px) scale(1);
-  }
-
-  50% {
-    transform: translateY(-18px) scale(1.08);
-  }
-}
-
-@keyframes blob {
-
-  0%,
-  100% {
-    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-    transform: translate(-50%, 0) scale(1);
-  }
-
-  50% {
-    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
-    transform: translate(-50%, 16px) scale(1.08);
-  }
-}
-
-@keyframes drip {
-
-  0%,
-  100% {
-    transform: translateY(0);
-    height: 96px;
-    opacity: 0.45;
-  }
-
-  50% {
-    transform: translateY(12px);
-    height: 112px;
-    opacity: 0.65;
-  }
-}
-
-.animate-blob {
-  animation: blob 12s infinite ease-in-out;
-}
-
-.animate-blob-delayed {
-  animation: blob 18s infinite ease-in-out reverse;
-}
-
-.animate-drip {
-  animation: drip 5s infinite ease-in-out;
-}
-
-.reveal {
-  opacity: 1;
-}
-
-.js .reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
-
-.js .reveal.revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-delay-1 {
-  transition-delay: 0.08s;
-}
-
-.reveal-delay-2 {
-  transition-delay: 0.14s;
-}
-
-.reveal-delay-3 {
-  transition-delay: 0.20s;
-}
-
-.reveal-delay-4 {
-  transition-delay: 0.26s;
-}
-
-.reveal-delay-5 {
-    transition-delay: 0.32s;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-  .animate-blob,
-  .animate-blob-delayed,
-  .animate-drip {
-    animation: none;
-  }
-
-  .js .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .reveal-delay-1,
-  .reveal-delay-2,
-  .reveal-delay-3,
-  .reveal-delay-4,
-  .reveal-delay-5 {
-    transition-delay: 0s;
-  }
-}
-</style>

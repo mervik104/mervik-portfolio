@@ -6,7 +6,7 @@ export default defineNuxtPlugin(nuxtApp => {
     // useI18n() в плагине нельзя (только в setup) — берём готовый инстанс
     const route = useRoute()
     const saved = useCookie<'ru' | 'en'>('lang', { maxAge: 31536000, sameSite: 'lax' })
-    const i18n = nuxtApp.$i18n
+    const i18n = nuxtApp.$i18n as { locale: { value: string }; setLocale: (code: 'ru' | 'en') => Promise<void> }
 
     nuxtApp.hook('app:mounted', () => {
         // на тик позже mount: иначе unhead перезатрёт <html lang> значением из SSR

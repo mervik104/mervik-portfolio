@@ -7,7 +7,7 @@
             </h2>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7 tracking-wider">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
             <StackItem :item="item" v-for="item in stack" :key="item.key" />
         </div>
     </section>
@@ -15,7 +15,7 @@
 
 <script setup lang="ts">
 import { stack } from '@/data/stack';
+import StackItem from './StackItem.vue'
 
 const { t } = useI18n()
-
 </script>

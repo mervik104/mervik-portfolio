@@ -3,16 +3,26 @@ import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-const STACK_FILE = resolve(__dirname, '../app/data/stack.ts')
+const CONTENT_FILE = resolve(__dirname, '../content/site.json')
 const OUTPUT_DIR = resolve(__dirname, '../public/icons')
 
+// Iconify отдаёт монохромные иконки чёрным — на тёмном фоне их не видно.
+const ICON_COLORS = {
+    'simple-icons:payloadcms': '#e5422b',
+    'simple-icons:vitest': '#729b1b',
+    'simple-icons:cloudflareworkers': '#f48120',
+}
+
 async function getIconRefs() {
-    const content = await readFile(STACK_FILE, 'utf-8')
-    const matches = content.matchAll(/icon:\s*['"]([\w-]+):([\w-]+)['"]/g)
+    const content = JSON.parse(await readFile(CONTENT_FILE, 'utf-8'))
     const refs = new Map()
 
-    for (const [, prefix, name] of matches) {
-        refs.set(`${prefix}:${name}`, { prefix, name })
+    for (const category of content.stack ?? []) {
+        for (const tech of category.items ?? []) {
+            const [prefix, name] = String(tech.icon ?? '').split(':')
+            if (!prefix || !name) continue
+            refs.set(`${prefix}:${name}`, { prefix, name })
+        }
     }
 
     return [...refs.values()]
@@ -23,7 +33,9 @@ function fileNameFor({ prefix, name }) {
 }
 
 async function downloadIcon({ prefix, name }) {
-    const url = `https://api.iconify.design/${prefix}/${name}.svg`
+    const color = ICON_COLORS[`${prefix}:${name}`]
+    const query = color ? `?color=${encodeURIComponent(color)}` : ''
+    const url = `https://api.iconify.design/${prefix}/${name}.svg${query}`
     const res = await fetch(url)
 
     if (!res.ok) {

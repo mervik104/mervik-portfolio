@@ -1,18 +1,10 @@
 @import "tailwindcss";
 
-h1,
-h2,
-h3,
-.logo,
-.stat-num {
-    font-family: 'Bebas Neue', sans-serif;
-}
+/* -------------------------------------------------------------------------- */
+/* Fonts                                                                      */
+/* -------------------------------------------------------------------------- */
 
-body {
-    background-color: #0B0B0B;
-}
-
-/* Bebas Neue */
+/* Bebas Neue — display headings */
 @font-face {
     font-family: 'Bebas Neue';
     src: url('/fonts/BebasNeue-Regular.woff2') format('woff2');
@@ -21,7 +13,7 @@ body {
     font-display: swap;
 }
 
-/* DM Mono — Regular */
+/* DM Mono — accents, dates, badges, captions */
 @font-face {
     font-family: 'DM Mono';
     src: url('/fonts/DMMono-Regular.woff2') format('woff2');
@@ -30,7 +22,6 @@ body {
     font-display: swap;
 }
 
-/* DM Mono — Regular Italic */
 @font-face {
     font-family: 'DM Mono';
     src: url('/fonts/DMMono-Italic.woff2') format('woff2');
@@ -39,7 +30,6 @@ body {
     font-display: swap;
 }
 
-/* DM Mono — Light */
 @font-face {
     font-family: 'DM Mono';
     src: url('/fonts/DMMono-Light.woff2') format('woff2');
@@ -48,7 +38,6 @@ body {
     font-display: swap;
 }
 
-/* DM Mono — Light Italic */
 @font-face {
     font-family: 'DM Mono';
     src: url('/fonts/DMMono-LightItalic.woff2') format('woff2');
@@ -57,7 +46,6 @@ body {
     font-display: swap;
 }
 
-/* DM Mono — Medium */
 @font-face {
     font-family: 'DM Mono';
     src: url('/fonts/DMMono-Medium.woff2') format('woff2');
@@ -66,7 +54,6 @@ body {
     font-display: swap;
 }
 
-/* DM Mono — Medium Italic */
 @font-face {
     font-family: 'DM Mono';
     src: url('/fonts/DMMono-MediumItalic.woff2') format('woff2');
@@ -75,20 +62,76 @@ body {
     font-display: swap;
 }
 
-body,
-p,
-nav,
-.tag,
-input {
-    font-family: 'DM Mono', monospace;
+/* Inter — body copy and long descriptions (variable subsets) */
+@font-face {
+    font-family: 'Inter';
+    src: url('/fonts/Inter-cyrillic.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
+
+@font-face {
+    font-family: 'Inter';
+    src: url('/fonts/Inter-latin.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Theme                                                                      */
+/* -------------------------------------------------------------------------- */
 
 @theme {
     --font-display: "Bebas Neue", sans-serif;
     --font-mono: "DM Mono", monospace;
+    --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-/* Ссылки в About — underline с анимацией слева направо */
+/* -------------------------------------------------------------------------- */
+/* Base                                                                       */
+/* -------------------------------------------------------------------------- */
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+        text-rendering: optimizeLegibility;
+    }
+
+    body {
+        background-color: #0B0B0B;
+        font-family: var(--font-sans);
+        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1,
+    h2,
+    h3 {
+        font-family: 'Bebas Neue', sans-serif;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+        font-family: inherit;
+    }
+
+    ::selection {
+        background-color: #dc2626;
+        color: #fff;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Links inside the About section                                             */
+/* -------------------------------------------------------------------------- */
+
 .about-text a[href^="http"] {
     background-image: linear-gradient(#f87171, #f87171);
     background-size: 0% 1px;
@@ -101,3 +144,183 @@ input {
     background-size: 100% 1px;
 }
 
+/* -------------------------------------------------------------------------- */
+/* Scroll reveal                                                              */
+/* -------------------------------------------------------------------------- */
+
+.reveal {
+    opacity: 1;
+}
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.js .reveal[data-revealed="true"] {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: auto;
+}
+
+.reveal-delay-1 { --reveal-delay: 70ms; }
+.reveal-delay-2 { --reveal-delay: 130ms; }
+.reveal-delay-3 { --reveal-delay: 190ms; }
+.reveal-delay-4 { --reveal-delay: 250ms; }
+.reveal-delay-5 { --reveal-delay: 310ms; }
+
+/* -------------------------------------------------------------------------- */
+/* Spotlight hover (pointer-following glow)                                   */
+/* -------------------------------------------------------------------------- */
+
+.spotlight {
+    position: relative;
+    isolation: isolate;
+}
+
+.spotlight::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+        420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        rgba(239, 68, 68, 0.14),
+        transparent 62%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+.spotlight:hover::after,
+.spotlight:focus-within::after {
+    opacity: 1;
+}
+
+.spotlight-amber::after {
+    background: radial-gradient(
+        420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+        rgba(245, 158, 11, 0.14),
+        transparent 62%
+    );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Small helpers                                                              */
+/* -------------------------------------------------------------------------- */
+
+.text-pretty {
+    text-wrap: pretty;
+}
+
+.text-balance {
+    text-wrap: balance;
+}
+
+.scrollbar-none {
+    scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+    display: none;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Reduced motion                                                             */
+/* -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .reveal-delay-1,
+    .reveal-delay-2,
+    .reveal-delay-3,
+    .reveal-delay-4,
+    .reveal-delay-5 {
+        --reveal-delay: 0ms;
+    }
+
+    .spotlight::after {
+        display: none;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* Ambient background                                                        */
+/* -------------------------------------------------------------------------- */
+
+@keyframes blob {
+    0%,
+    100% {
+        border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+        transform: translate(-50%, 0) scale(1);
+    }
+
+    50% {
+        border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+        transform: translate(-50%, 16px) scale(1.08);
+    }
+}
+
+.animate-blob {
+    animation: blob 12s infinite ease-in-out;
+}
+
+.animate-blob-delayed {
+    animation: blob 18s infinite ease-in-out reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-blob,
+    .animate-blob-delayed {
+        animation: none;
+    }
+}
+
+/* -------------------------------------------------------------------------- */
+/* View transitions for the project grid                                      */
+/* -------------------------------------------------------------------------- */
+
+::view-transition-group(*) {
+    animation-duration: 450ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(*),
+::view-transition-new(*) {
+    animation-duration: 220ms;
+}
+
+/* Snapshot the description at its final height instead of mid-transition. */
+.vt-active .experience-description {
+    transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}

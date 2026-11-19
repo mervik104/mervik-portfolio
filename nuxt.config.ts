@@ -8,7 +8,6 @@ export default defineNuxtConfig({
 
   nitro: {
     preset: 'static',
-    static: true,
     prerender: {
       routes: [
         '/',
@@ -24,25 +23,16 @@ export default defineNuxtConfig({
       ],
       crawlLinks: false,
     },
-    routeRules: {
-      '/': { prerender: true },
-      '/resume/ru': { prerender: true },
-      '/resume/en': { prerender: true },
-    }
   },
 
-  // ВАЖНО: inlineStyles: true ломает group-hover в проде — Nuxt-инлайнер
-  // превращает `:is(:where(.group):hover *)` в невалидный `:hover*`.
-  // nuxt-single-html инлайнит CSS/JS-файлы в HTML сам, без этой фичи.
+  // inlineStyles: true is left off: the production style inliner rewrites
+  // `:is(:where(.group):hover *)` into invalid `:hover*`, which breaks every
+  // group-hover effect. A normal SSG build keeps CSS in cacheable chunks.
   features: {
     inlineStyles: false,
   },
-  modules: ['nuxt-single-html', '@nuxtjs/i18n', '@nuxtjs/seo'],
-  singleHtml: {
-    enabled: true,
-    deleteInlinedFiles: true,
-    output: 'index.html'
-  },
+
+  modules: ['@nuxtjs/i18n', '@nuxtjs/seo'],
 
   i18n: {
     locales: [
@@ -52,16 +42,10 @@ export default defineNuxtConfig({
     defaultLocale: 'ru',
     strategy: 'no_prefix',
     langDir: 'locales',
-    // ВАЖНО: detectBrowserLanguage переключает локаль по куке ДО гидрации,
-    // а статический HTML всегда сгенерирован на ru (defaultLocale) —
-    // это давало "Hydration completed but contains mismatches".
-    // Выбранный язык восстанавливаем из куки ПОСЛЕ гидрации в plugins/restore-locale.client.ts.
+    // Static HTML is always generated with the default locale (ru) to avoid
+    // hydration mismatches; the saved locale is restored after hydration in
+    // plugins/restore-locale.client.ts.
     detectBrowserLanguage: false,
-    // messages держим в JS-бандле (а не в /_i18n/.../messages.json),
-    // чтобы nuxt-single-html всё заинлайнил в один index.html
-    experimental: {
-      optimizeMessageBundling: false,
-    },
   },
 
   css: ['~/assets/css/main.css'],
@@ -70,6 +54,7 @@ export default defineNuxtConfig({
       tailwindcss(),
     ],
   },
+
   site: {
     url: 'https://mervik.ru',
     name: 'MerVik Portfolio',
@@ -82,10 +67,15 @@ export default defineNuxtConfig({
       '/Boris_Stepanenko_CV_en.pdf',
     ],
   },
+
   app: {
+    // Deployed to GitHub Pages behind the mervik.ru custom domain (public/CNAME),
+    // so the site lives at the domain root. Set NUXT_APP_BASE_URL to publish
+    // under a sub-path instead (e.g. /repo-name/).
+    baseURL: process.env.NUXT_APP_BASE_URL || '/',
     head: {
       script: [
-        // добавляем класс js на <html> как можно раньше — без JS контент не скрывается
+        // add the `js` class as early as possible — without JS content stays visible
         { innerHTML: "document.documentElement.classList.add('js')", tagPriority: 'critical' },
       ],
       meta: [
@@ -93,9 +83,11 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1.0' },
       ],
       link: [
-        // шрифты выше сгиба: заголовок (Bebas Neue) и основной текст (DM Mono)
+        // fonts above the fold: display heading, mono accents, body grotesk
         { rel: 'preload', href: '/fonts/BebasNeue-Regular.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
         { rel: 'preload', href: '/fonts/DMMono-Regular.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
+        { rel: 'preload', href: '/fonts/Inter-cyrillic.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
+        { rel: 'preload', href: '/fonts/Inter-latin.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
         { rel: 'icon', href: '/favicon.ico' }
       ]
     }

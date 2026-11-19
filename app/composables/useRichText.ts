@@ -5,15 +5,8 @@ export interface HighlightToken {
 }
 
 export function useRichText() {
-    const { tm } = useI18n()
-
-    // Разбирает шаблон сообщения (с плейсхолдерами {key}) на абзацы и сегменты.
-    // Используется вместо <I18nT>, который при SSG-рендере генерил warning
-    // "[intlify] Not found parent scope. use the global scope."
-    function richSegments(key: string, highlights: Record<string, HighlightToken>): HighlightToken[][] {
-        const template = String(tm(key) ?? '')
-
-        return template
+    function parse(template: string, highlights: Record<string, HighlightToken>): HighlightToken[][] {
+        return String(template ?? '')
             .split('\n\n')
             .map(paragraph =>
                 paragraph
@@ -30,5 +23,5 @@ export function useRichText() {
             .filter(p => p.length > 0)
     }
 
-    return { richSegments }
+    return { parse }
 }
