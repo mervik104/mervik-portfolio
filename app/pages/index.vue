@@ -74,7 +74,10 @@ const navSections = computed(() => [
 ])
 
 useHead(() => ({
-  htmlAttrs: { lang: locale.value },
+  htmlAttrs: {
+    lang: locale.value,
+    style: 'background-color:#0B0B0B;color-scheme:dark',
+  },
   title: t('meta.title'),
   meta: [
     { name: 'theme-color', content: '#0B0B0B' },

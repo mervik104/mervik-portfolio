@@ -70,6 +70,7 @@ const langLink = tv({
 })
 
 useHead({
+    htmlAttrs: { style: 'background-color:#ffffff;color-scheme:light' },
     bodyAttrs: { class: 'resume-body' },
     meta: [{ name: 'theme-color', content: '#ffffff' }],
 })

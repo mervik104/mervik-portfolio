@@ -148,25 +148,25 @@
 /* Intro splash                                                               */
 /* -------------------------------------------------------------------------- */
 
-#main {
+#__nuxt {
     transition: opacity 220ms ease;
 }
 
-html.intro-pending #main {
+html.intro-pending #__nuxt {
     opacity: 0;
     pointer-events: none;
 }
 
-html.intro-skip #main {
+html.intro-skip #__nuxt {
     transition: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #main {
+    #__nuxt {
         transition: none;
     }
 
-    html.intro-pending #main {
+    html.intro-pending #__nuxt {
         opacity: 1;
         pointer-events: auto;
     }
