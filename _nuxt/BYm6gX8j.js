@@ -1,0 +1,1 @@
+const e="click",t="pointerdown",o="pointerup",n="pointerleave",c="pointermove",a="touchstart",s="touchend",v="touchmove",u="touchcancel";export{n as a,c as b,e as c,o as d,s as e,v as f,a as g,t as m,u as t};
