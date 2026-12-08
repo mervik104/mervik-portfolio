@@ -1,5 +1,5 @@
 <template>
-    <div class="background-code" aria-hidden="true">
+    <div ref="rootEl" class="background-code" aria-hidden="true">
         <!-- Cloudflare Worker + D1 -->
         <pre class="code-fragment code-fragment--left-top"><code><span class="kw">type</span> Env = { DB: D1Database }
 
@@ -92,9 +92,33 @@ channel.bufferedAmountLowThreshold = 256 * 1024
     </div>
 </template>
 
+<script setup lang="ts">
+import { onMounted, ref } from 'vue'
+
+const rootEl = ref<HTMLElement | null>(null)
+
+// Показываем декоративный код только после загрузки шрифтов,
+// чтобы при перезагрузке не было FOUT-мерцания.
+onMounted(async () => {
+    if (document.fonts?.ready) {
+        await document.fonts.ready.catch(() => {})
+    }
+
+    requestAnimationFrame(() => {
+        rootEl.value?.classList.add('is-ready')
+    })
+})
+</script>
+
 <style scoped>
 .background-code {
     display: none;
+    opacity: 0;
+    transition: opacity 400ms ease;
+}
+
+.background-code.is-ready {
+    opacity: 1;
 }
 
 @media (min-width: 1280px) {
@@ -106,6 +130,12 @@ channel.bufferedAmountLowThreshold = 256 * 1024
         pointer-events: none;
         user-select: none;
         overflow: hidden;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .background-code {
+        transition: none;
     }
 }
 

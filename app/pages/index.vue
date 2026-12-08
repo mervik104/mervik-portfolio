@@ -10,6 +10,8 @@
 
     <ClientOnly>
       <IntroSplash />
+      <ScrollProgress />
+      <CustomCursor />
     </ClientOnly>
 
     <SectionNav :sections="navSections" />
@@ -37,13 +39,8 @@
         <Experience />
       </div>
 
-      <div id="contacts" class="reveal">
-        <div class="section-heading mt-10 flex items-center gap-4 mb-8 md:mb-10">
-          <span class="h-px w-10 bg-red-600 shrink-0" />
-          <h2 class="font-display text-xl md:text-2xl tracking-widest uppercase text-neutral-200">
-            {{ t('contact.title') }}
-          </h2>
-        </div>
+      <div id="contacts">
+        <SectionHeading :title="t('contact.title')" size="large" class="reveal mt-10 mb-8 md:mb-10" />
 
         <Contacts />
       </div>
@@ -60,8 +57,12 @@ import IntroSplash from '@/components/shared/IntroSplash.vue';
 import Hero from '@/components/shared/Hero.vue';
 import LanguageToggle from '@/components/shared/LanguageToggle.vue';
 import SectionNav from '@/components/shared/SectionNav.vue';
+import SectionHeading from '@/components/shared/SectionHeading.vue';
+import ScrollProgress from '@/components/shared/ScrollProgress.vue';
+import CustomCursor from '@/components/shared/CustomCursor.vue';
 
 useReveal()
+useSmoothScroll()
 
 const { t, locale } = useI18n()
 

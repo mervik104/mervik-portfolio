@@ -1,14 +1,9 @@
 <template>
-    <section class="grow reveal reveal-delay-4">
-        <div class="section-heading flex items-center gap-4 mb-8 md:mb-10">
-            <span class="h-px w-10 bg-red-600 shrink-0" />
-            <h2 class="font-display text-xl md:text-2xl tracking-widest uppercase text-neutral-200">
-                {{ t('projects.title') }}
-            </h2>
-        </div>
+    <section ref="rootEl" class="grow">
+        <SectionHeading :title="t('projects.title')" class="mb-8 md:mb-10" data-gsap-pending />
 
-        <div ref="gridEl" class="grid grid-cols-1 items-stretch gap-5 [overflow-anchor:none] md:grid-cols-2">
-            <ExperienceCard v-for="(item, i) in displayProjects" :key="item.slug" :item="item" :index="i"
+        <div ref="gridEl" data-gsap-pending class="grid grid-cols-1 items-stretch gap-5 [overflow-anchor:none] md:grid-cols-2">
+            <ExperienceCard v-for="(item, i) in displayProjects" :key="item.slug" :item="item"
                 :stable-index="stableIndexBySlug.get(item.slug) ?? i"
                 :expanded="expandedSlug === item.slug"
                 :wide="isDesktop && expandedSlug === item.slug"
@@ -70,10 +65,14 @@ import { getProjectImages } from '@/utils/projectImages'
 import ExperienceCard from './ExperienceCard.vue'
 import ProjectLightbox from './ProjectLightbox.vue'
 import ChevronDownIcon from '../icons/ChevronDownIcon.vue'
+import SectionHeading from '@/components/shared/SectionHeading.vue'
+import { useGsapScene } from '@/composables/useGsapScene'
+import { createProjectsScene } from '@/animations/projects'
 
 const { t, locale } = useI18n()
 const isDesktop = useMediaQuery('(min-width: 768px)')
 
+const rootEl = ref<HTMLElement | null>(null)
 const gridEl = ref<HTMLElement | null>(null)
 const expandedSlug = ref<string | null>(null)
 const educationOpen = ref(false)
@@ -265,4 +264,12 @@ function openShot(item: Experience, index: number) {
     lightboxTitle.value = item.company[locale.value]
     lightboxOpen.value = true
 }
+
+/* -------------------------------------------------------------------------- */
+/* Появление сетки проектов                                                   */
+/* -------------------------------------------------------------------------- */
+
+const scene = createProjectsScene({ root: rootEl, grid: gridEl })
+
+useGsapScene({ root: rootEl, scene })
 </script>

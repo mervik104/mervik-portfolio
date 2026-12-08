@@ -36,68 +36,16 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 
-type Tone = 'bright' | 'dim' | 'ok' | 'prompt'
-type Token = { text: string; tone?: Tone }
+import {
+    INTRO_CHUNK as CHUNK,
+    INTRO_FADE_MS as FADE_MS,
+    INTRO_STORAGE_KEY as STORAGE_KEY,
+    INTRO_TOKENS as TOKENS,
+    INTRO_TOTAL_CHARS as TOTAL_CHARS,
+    INTRO_TYPE_MS as TYPE_MS,
+} from '@/data/intro'
 
-const TYPE_MS = 880
-const FADE_MS = 220
 const TOTAL_MS = TYPE_MS + FADE_MS
-const CHUNK = 6
-const STORAGE_KEY = 'intro_played'
-
-const TOKENS: Token[] = [
-    { text: '$ ', tone: 'prompt' },
-    { text: 'mervik@portfolio', tone: 'bright' },
-    { text: ':~/build$ ' },
-    { text: 'nuxt generate', tone: 'bright' },
-    { text: ' --preset static\n\n' },
-    { text: '[build] ', tone: 'ok' },
-    { text: 'content/site.json · 6 projects\n' },
-    { text: '[build] ', tone: 'ok' },
-    { text: 'components: Hero · About · Stack · Projects\n' },
-    { text: '[build] ', tone: 'ok' },
-    { text: 'vue 3.5 · nitro 2 · tailwind 4\n\n' },
-    { text: '<Portfolio', tone: 'bright' },
-    { text: ' lang="ru">\n  ' },
-    { text: '<Hero />', tone: 'bright' },
-    { text: '\n  ' },
-    { text: '<AboutMe />', tone: 'bright' },
-    { text: '\n  ' },
-    { text: '<TechStack', tone: 'bright' },
-    { text: ' items={stack} />\n  ' },
-    { text: '<Projects', tone: 'bright' },
-    { text: ' images={images} />\n  ' },
-    { text: '<Contacts />', tone: 'bright' },
-    { text: '\n' },
-    { text: '</Portfolio>', tone: 'bright' },
-    { text: '\n\n' },
-    { text: '[assets] ', tone: 'dim' },
-    { text: 'fonts: Inter · DM Mono · Bebas Neue\n' },
-    { text: '[assets] ', tone: 'dim' },
-    { text: 'images: 32 files / 6 projects\n' },
-    { text: '[build] ', tone: 'dim' },
-    { text: 'icons: 27 assets · routes: 18 prerendered\n' },
-    { text: '[ssr] ', tone: 'dim' },
-    { text: 'prerender: / · /resume/ru · /resume/en\n\n' },
-    { text: '[ok] ', tone: 'ok' },
-    { text: 'tailwind 69.20 kB → gzip 12.09 kB\n' },
-    { text: '[ok] ', tone: 'ok' },
-    { text: 'client bundle 286.45 kB → gzip 105.91 kB\n' },
-    { text: '[ok] ', tone: 'ok' },
-    { text: 'fonts: 4 subsets preloaded\n' },
-    { text: '[ok] ', tone: 'ok' },
-    { text: 'seo: sitemap · robots · og\n' },
-    { text: '[ok] ', tone: 'ok' },
-    { text: 'a11y: axe checks passed\n\n' },
-    { text: '[done] ', tone: 'ok' },
-    { text: 'static output .output/public\n\n' },
-    { text: '[ready] ', tone: 'ok' },
-    { text: 'portfolio built in ' },
-    { text: '980ms', tone: 'bright' },
-    { text: '\n' },
-]
-
-const TOTAL_CHARS = TOKENS.reduce((total, token) => total + token.text.length, 0)
 
 const active = ref(false)
 const leaving = ref(false)
@@ -112,6 +60,7 @@ let startTime = 0
 let fadeStarted = false
 let finished = false
 let lastPercent = -1
+let introSignaled = false
 
 function escapeHtml(value: string) {
     return value
@@ -147,7 +96,14 @@ function markPlayed() {
 }
 
 function clearIntroClass() {
+    const wasPending = document.documentElement.classList.contains('intro-pending')
     document.documentElement.classList.remove('intro-pending')
+
+    // Сообщаем hero, что можно начинать вход. Событие отправляем ровно один раз.
+    if (wasPending && !introSignaled) {
+        introSignaled = true
+        window.dispatchEvent(new CustomEvent('mervik:intro-done'))
+    }
 }
 
 function finishImmediately(instant = false) {
@@ -241,6 +197,7 @@ function frame(now: number) {
 
 onMounted(async () => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const mobile = window.matchMedia('(max-width: 767px)').matches
     let played = false
 
     try {
@@ -249,7 +206,7 @@ onMounted(async () => {
         // Ignore storage errors.
     }
 
-    if (reduceMotion || played || !document.documentElement.classList.contains('intro-pending')) {
+    if (reduceMotion || mobile || played || !document.documentElement.classList.contains('intro-pending')) {
         clearIntroClass()
         return
     }
@@ -278,7 +235,7 @@ onBeforeUnmount(() => {
     z-index: 9999;
     overflow: hidden;
     pointer-events: none;
-    background: #040705;
+    background: #0B0B0B;
     opacity: 1;
     transform: scale(1.01);
     transition:
@@ -299,7 +256,7 @@ onBeforeUnmount(() => {
     z-index: 4;
     pointer-events: none;
     opacity: 0;
-    background: radial-gradient(circle at center, rgba(57, 255, 120, 0.22), transparent 70%);
+    background: radial-gradient(circle at center, rgba(239, 68, 68, 0.24), transparent 70%);
 }
 
 .intro-overlay.is-leaving::after {
@@ -323,7 +280,7 @@ onBeforeUnmount(() => {
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    color: #5fbf82;
+    color: #f87171;
     font-family: var(--font-mono);
     font-size: 10px;
     letter-spacing: 0.2em;
@@ -332,7 +289,7 @@ onBeforeUnmount(() => {
 
 .intro-topbar {
     padding-bottom: 14px;
-    border-bottom: 1px solid rgba(57, 255, 120, 0.16);
+    border-bottom: 1px solid rgba(239, 68, 68, 0.16);
 }
 
 .intro-brand {
@@ -352,8 +309,8 @@ onBeforeUnmount(() => {
     width: 6px;
     height: 6px;
     border-radius: 999px;
-    background: #39ff78;
-    box-shadow: 0 0 10px rgba(57, 255, 120, 0.6);
+    background: #ef4444;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
 }
 
 .intro-dots i:nth-child(2) {
@@ -367,7 +324,7 @@ onBeforeUnmount(() => {
 .intro-flags {
     display: flex;
     gap: 18px;
-    color: #2f8a55;
+    color: #991b1b;
     white-space: nowrap;
 }
 
@@ -377,46 +334,46 @@ onBeforeUnmount(() => {
     margin: 0;
     padding: 20px 0;
     overflow: hidden;
-    color: #83e8a6;
+    color: #f87171;
     font-family: var(--font-mono);
     font-size: clamp(11px, 1.1vw, 15px);
     line-height: 1.55;
     letter-spacing: -0.01em;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    text-shadow: 0 0 14px rgba(57, 255, 120, 0.14);
+    text-shadow: 0 0 14px rgba(239, 68, 68, 0.14);
     user-select: none;
 }
 
 .tok-bright {
-    color: #74ff9f;
+    color: #fca5a5;
 }
 
 .tok-dim {
-    color: #2f8a55;
+    color: #991b1b;
 }
 
 .tok-ok {
-    color: #39ff78;
+    color: #ef4444;
 }
 
 .tok-prompt {
-    color: #b9ffd0;
+    color: #fecaca;
 }
 
 .intro-caret {
-    color: #39ff78;
+    color: #ef4444;
     animation: intro-caret 0.7s steps(1) infinite;
 }
 
 .intro-footer {
     padding-top: 12px;
-    border-top: 1px solid rgba(57, 255, 120, 0.16);
+    border-top: 1px solid rgba(239, 68, 68, 0.16);
 }
 
 .intro-status {
     min-width: 150px;
-    color: #83e8a6;
+    color: #f87171;
     white-space: nowrap;
 }
 
@@ -424,22 +381,22 @@ onBeforeUnmount(() => {
     flex: 1;
     height: 1px;
     overflow: hidden;
-    background: rgba(57, 255, 120, 0.14);
+    background: rgba(239, 68, 68, 0.14);
 }
 
 .intro-progress span {
     display: block;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, rgba(57, 255, 120, 0.2), #39ff78);
-    box-shadow: 0 0 12px rgba(57, 255, 120, 0.9);
+    background: linear-gradient(90deg, rgba(239, 68, 68, 0.2), #ef4444);
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.9);
     transform: scaleX(0);
     transform-origin: left center;
 }
 
 .intro-percent {
     min-width: 42px;
-    color: #39ff78;
+    color: #ef4444;
     text-align: right;
 }
 
@@ -466,7 +423,7 @@ onBeforeUnmount(() => {
     z-index: 1;
     height: 18%;
     pointer-events: none;
-    background: linear-gradient(to bottom, transparent, rgba(57, 255, 120, 0.06), transparent);
+    background: linear-gradient(to bottom, transparent, rgba(239, 68, 68, 0.06), transparent);
     animation: intro-beam 980ms linear forwards;
 }
 

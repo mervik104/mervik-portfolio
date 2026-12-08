@@ -121,6 +121,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } 
 import type { Project } from '@/data/content'
 import { getProjectImages } from '@/utils/projectImages'
 import { moveSpotlight } from '@/utils/spotlight'
+import { prettyHost } from '@/utils/url'
 
 const props = withDefaults(defineProps<{
     project: Project
@@ -159,11 +160,7 @@ const altText = computed(() => {
 const host = computed(() => {
     const url = props.project.website
     if (!url) return `${props.project.slug}.preview`
-    try {
-        return new URL(url, 'https://mervik.ru').hostname.replace(/^www\./, '')
-    } catch {
-        return props.project.slug
-    }
+    return prettyHost(url, props.project.slug)
 })
 
 const initials = computed(() => {

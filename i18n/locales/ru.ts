@@ -8,8 +8,9 @@ export default defineI18nLocale(() => ({
   hero: {
     viewProjects: 'Смотреть проекты',
     available: 'Открыт к предложениям',
-    downloadRu: 'Скачать резюме (RU)',
-    downloadEn: 'Download CV (EN)',
+    writeTelegram: 'Написать в Telegram',
+    resumePdf: 'Резюме PDF',
+    techStack: 'Стек',
   },
   about: {
     title: 'Обо мне',

@@ -57,11 +57,17 @@ export interface SiteContent {
     }
     hero: {
         badge: Localized
+        role: Localized
         tagline: Localized
     }
     about: {
         p1: Localized
         p2: Localized
+        sectionTitles: { ru: string[]; en: string[] }
+        integrations: {
+            title: Localized
+            text: Localized
+        }
         focus: FocusItem[]
     }
     stack: StackCategory[]

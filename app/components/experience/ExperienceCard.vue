@@ -1,5 +1,5 @@
 <template>
-    <article :data-project="item.slug" :class="card({ commercial: isCommercial })" :style="[revealStyle, { viewTransitionName: `project-card-${stableIndex}` }]" @pointermove="moveSpotlight"
+    <article ref="tiltEl" :data-project="item.slug" :class="card({ commercial: isCommercial })" :style="{ viewTransitionName: `project-card-${stableIndex}` }" @pointermove="moveSpotlight"
         @pointerenter="hovered = true" @pointerleave="hovered = false" @focusin="focused = true"
         @focusout="onFocusOut">
         <div :class="topLine({ commercial: isCommercial })" />
@@ -109,12 +109,10 @@ import TechBadge from '../shared/TechBadge.vue'
 
 const props = withDefaults(defineProps<{
     item: Experience
-    index?: number
     stableIndex?: number
     expanded?: boolean
     wide?: boolean
 }>(), {
-    index: 0,
     stableIndex: 0,
     expanded: false,
     wide: false,
@@ -129,10 +127,6 @@ const { t, locale } = useI18n()
 
 const isCommercial = computed(() => props.item.commercial === true)
 const isExpanded = computed(() => props.expanded)
-
-const revealStyle = computed(() => ({
-    '--reveal-delay': `${Math.min(props.index, 6) * 70}ms`,
-}))
 
 /* -------------------------------------------------------------------------- */
 /* Autoplay on card hover / focus                                             */
@@ -155,7 +149,7 @@ function onFocusOut(event: FocusEvent) {
 
 const card = tv({
     base: [
-        'group reveal spotlight relative flex flex-col overflow-hidden rounded-2xl border',
+        'group spotlight relative flex flex-col overflow-hidden rounded-2xl border',
         'bg-neutral-950/80 backdrop-blur-xl',
         'transition-[transform,border-color,box-shadow] duration-300',
         'motion-safe:hover:-translate-y-0.5',
@@ -352,6 +346,9 @@ const chevron = tv({
 const needsToggle = ref(false)
 
 const textEl = ref<HTMLElement | null>(null)
+const tiltEl = ref<HTMLElement | null>(null)
+
+useTilt(tiltEl, 5)
 
 const collapsedHeight = ref(0)
 const fullHeight = ref(0)

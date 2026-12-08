@@ -12,19 +12,45 @@
       "ru": "Portfolio",
       "en": "Portfolio"
     },
+    "role": {
+      "ru": "WEB DEVELOPER",
+      "en": "WEB DEVELOPER"
+    },
     "tagline": {
-      "ru": "Веб-разработчик: frontend, backend и fullstack. В 2026 году сделал 2 сайта на заказ по контракту (включая международный сайт на 3 языках) и запустил собственный Telegram-бот с играми и ИИ-рассказчиком (2000+ пользователей). Ищу позицию Frontend / Backend / Fullstack разработчика. Открыт к предложениям — пишите в Telegram, договоримся быстро.",
-      "en": "Web developer: frontend, backend and fullstack. In 2026 I built 2 client websites under contract (including an international website in 3 languages) and launched my own Telegram bot with games and an AI narrator (2,000+ users). I'm looking for a Frontend / Backend / Fullstack developer position. Open to offers — message me on Telegram and we can agree quickly."
+      "ru": "За плечами коммерческие сайты под ключ и собственные продукты с аудиторией. Открыт к найму и проектной работе — пишите в Telegram, обсудим.",
+      "en": "I have delivered commercial turnkey websites and built personal products with an audience. Open to full-time roles and project work — message me on Telegram and let's discuss."
     }
   },
   "about": {
     "p1": {
-      "ru": "Я веб-разработчик и делаю продукт целиком: от схемы данных и API до интерфейса и деплоя. Одинаково уверенно чувствую себя на клиенте, на сервере и на стыке между ними — поэтому могу взять задачу как fullstack, усилить любую сторону команды или отвечать за отдельный слой.\n\nНа клиенте работаю с {react}, {vue}, {nuxt} и {ts}: адаптивные интерфейсы, глобальное состояние, сложные UI-системы, тёмная и светлая темы «из коробки», мультиязычность. На сервере — Node.js, {restApi}, serverless на Cloudflare Workers, базы данных {mongodb} и {sqlite}, а также {payloadCms} и {expressJs}.\n\nВ работе опираюсь на чистый код, тесты и автоматизацию: покрываю логику юнит-тестами (в одном из проектов — более 2000 тестов и 100% coverage gate), настраиваю CI/CD, слежу за скоростью загрузки и SEO, чтобы продукт одинаково хорошо работал на десктопе и на телефоне.\n\nИмею опыт с разными подходами к аутентификации: JWT с access/refresh-токенами и автообновлением через перехватчики, сессии на httpOnly-куках (надёжнее против XSS), внешний провайдер (Clerk) с JWT для прямого доступа к базе и правами на уровне схемы. Работал с real-time: WebSocket, WebRTC и LIVE-подписки.",
+      "ru": "Я веб-разработчик — делаю продукт целиком: от схемы данных и API до интерфейса и деплоя. Одинаково уверенно чувствую себя на клиенте, на сервере и на стыке между ними — поэтому могу взять задачу как fullstack, усилить любую сторону команды или отвечать за отдельный слой.\n\nНа клиенте работаю с {react}, {vue}, {nuxt} и {ts}: адаптивные интерфейсы, глобальное состояние, сложные UI-системы, тёмная и светлая темы «из коробки», мультиязычность. На сервере — Node.js, {restApi}, serverless на Cloudflare Workers, базы данных {mongodb} и {sqlite}, а также {payloadCms} и {expressJs}.\n\nВ работе опираюсь на чистый код, тесты и автоматизацию: покрываю логику юнит-тестами (в одном из проектов — более 2000 тестов и 100% coverage gate), настраиваю CI/CD, слежу за скоростью загрузки и SEO, чтобы продукт одинаково хорошо работал на десктопе и на телефоне.\n\nИмею опыт с разными подходами к аутентификации: JWT с access/refresh-токенами и автообновлением через перехватчики, сессии на httpOnly-куках (надёжнее против XSS), внешний провайдер (Clerk) с JWT для прямого доступа к базе и правами на уровне схемы. Работал с real-time: WebSocket, WebRTC и LIVE-подписки.",
       "en": "I'm a web developer who builds products end to end: from data schema and API to the interface and deployment. I'm equally comfortable on the client, on the server, and in between — so I can take a task as a fullstack developer, strengthen either side of a team, or own a single layer.\n\nOn the client I work with {react}, {vue}, {nuxt} and {ts}: responsive interfaces, global state, complex UI systems, dark and light themes out of the box, and multi-language support. On the server — Node.js, {restApi}, serverless on Cloudflare Workers, {mongodb} and {sqlite} databases, as well as {payloadCms} and {expressJs}.\n\nI rely on clean code, tests and automation: I cover logic with unit tests (one of my projects has 2,000+ tests and a 100% coverage gate), set up CI/CD, and care about load speed and SEO so a product works equally well on desktop and mobile.\n\nI've worked with several authentication approaches and pick one to fit the task: JWT with access/refresh tokens and auto-refresh via interceptors, session-based auth over httpOnly cookies (safer against XSS), and an external provider (Clerk) whose JWT is used for direct database access with permissions defined at the schema level. I've also worked with real-time: WebSocket, WebRTC and database LIVE subscriptions."
     },
     "p2": {
       "ru": "Мне важно понимать продукт целиком, а не только свой слой. Сам проектирую архитектуру, модель данных и API, подбираю инфраструктуру под задачу — от классического сервера до serverless — и довожу решение до production. Это сокращает время на согласование между frontend и backend и даёт полный контроль над качеством.",
       "en": "I care about understanding the whole product, not just my own layer. I design the architecture, data model and API myself, choose infrastructure that fits the task — from a classic server to serverless — and take the solution all the way to production. This cuts coordination time between frontend and backend and gives full control over quality."
+    },
+    "sectionTitles": {
+      "ru": [
+        "Технологии",
+        "Качество и процессы",
+        "Опыт с real-time"
+      ],
+      "en": [
+        "Technologies",
+        "Quality & process",
+        "Real-time experience"
+      ]
+    },
+    "integrations": {
+      "title": {
+        "ru": "Интеграции и AI",
+        "en": "Integrations & AI"
+      },
+      "text": {
+        "ru": "Подключаю внешние сервисы под задачи продукта: платёжные шлюзы, Telegram API, вебхуки и LLM-модели через OpenRouter или Cloudflare AI. Реализую RAG-поиск с векторными базами и автоматизирую рутину, превращая разрозненные инструменты в единую систему.",
+        "en": "I connect external services to fit the product: payment gateways, Telegram API, webhooks and LLM models via OpenRouter or Cloudflare AI. I implement RAG search with vector databases and automate routine work, turning scattered tools into a single system."
+      }
     },
     "focus": [
       {
@@ -88,31 +114,14 @@
         {
           "name": "TypeScript",
           "icon": "skill-icons:typescript"
-        }
-      ]
-    },
-    {
-      "key": "backend",
-      "label": {
-        "ru": "Backend",
-        "en": "Backend"
-      },
-      "items": [
-        {
-          "name": "Node.js",
-          "icon": "skill-icons:nodejs-dark"
         },
         {
-          "name": "Express.js",
-          "icon": "skill-icons:expressjs-light"
+          "name": "HTML5",
+          "icon": "skill-icons:html"
         },
         {
-          "name": "Cloudflare Workers",
-          "icon": "simple-icons:cloudflareworkers"
-        },
-        {
-          "name": "Payload CMS",
-          "icon": "simple-icons:payloadcms"
+          "name": "CSS",
+          "icon": "skill-icons:css"
         }
       ]
     },
@@ -134,6 +143,59 @@
         {
           "name": "Nuxt.js",
           "icon": "skill-icons:nuxtjs-dark"
+        },
+        {
+          "name": "Redux",
+          "icon": "skill-icons:redux"
+        },
+        {
+          "name": "Pinia",
+          "icon": "skill-icons:pinia-dark"
+        },
+        {
+          "name": "Zustand",
+          "icon": "devicon:zustand"
+        },
+        {
+          "name": "Tailwind CSS",
+          "icon": "skill-icons:tailwindcss-dark"
+        },
+        {
+          "name": "SCSS",
+          "icon": "skill-icons:sass"
+        }
+      ]
+    },
+    {
+      "key": "backend",
+      "label": {
+        "ru": "Backend",
+        "en": "Backend"
+      },
+      "items": [
+        {
+          "name": "Node.js",
+          "icon": "skill-icons:nodejs-dark"
+        },
+        {
+          "name": "Express.js",
+          "icon": "skill-icons:expressjs-light"
+        },
+        {
+          "name": "Hono",
+          "icon": "simple-icons:hono"
+        },
+        {
+          "name": "Cloudflare Workers",
+          "icon": "simple-icons:cloudflareworkers"
+        },
+        {
+          "name": "Payload CMS",
+          "icon": "simple-icons:payloadcms"
+        },
+        {
+          "name": "REST API",
+          "icon": "mdi:api"
         }
       ]
     },
@@ -144,6 +206,10 @@
         "en": "Databases"
       },
       "items": [
+        {
+          "name": "PostgreSQL",
+          "icon": "skill-icons:postgresql-dark"
+        },
         {
           "name": "MongoDB",
           "icon": "skill-icons:mongodb"
@@ -159,52 +225,6 @@
       ]
     },
     {
-      "key": "styling",
-      "label": {
-        "ru": "Стили",
-        "en": "Styling"
-      },
-      "items": [
-        {
-          "name": "HTML5",
-          "icon": "skill-icons:html"
-        },
-        {
-          "name": "CSS",
-          "icon": "skill-icons:css"
-        },
-        {
-          "name": "SCSS",
-          "icon": "skill-icons:sass"
-        },
-        {
-          "name": "Tailwind CSS",
-          "icon": "skill-icons:tailwindcss-dark"
-        }
-      ]
-    },
-    {
-      "key": "state",
-      "label": {
-        "ru": "Состояние",
-        "en": "State"
-      },
-      "items": [
-        {
-          "name": "Redux",
-          "icon": "skill-icons:redux"
-        },
-        {
-          "name": "Pinia",
-          "icon": "skill-icons:pinia-dark"
-        },
-        {
-          "name": "Zustand",
-          "icon": "devicon:zustand"
-        }
-      ]
-    },
-    {
       "key": "buildTools",
       "label": {
         "ru": "Сборка и инструменты",
@@ -216,11 +236,19 @@
           "icon": "skill-icons:vite-dark"
         },
         {
+          "name": "Vitest",
+          "icon": "simple-icons:vitest"
+        },
+        {
+          "name": "Docker",
+          "icon": "skill-icons:docker"
+        },
+        {
           "name": "Git",
           "icon": "skill-icons:git"
         },
         {
-          "name": "Npm",
+          "name": "npm",
           "icon": "skill-icons:npm-dark"
         },
         {
@@ -230,23 +258,6 @@
         {
           "name": "Yarn",
           "icon": "skill-icons:yarn-dark"
-        }
-      ]
-    },
-    {
-      "key": "dataTools",
-      "label": {
-        "ru": "API и тесты",
-        "en": "API & Testing"
-      },
-      "items": [
-        {
-          "name": "REST API",
-          "icon": "mdi:api"
-        },
-        {
-          "name": "Vitest",
-          "icon": "simple-icons:vitest"
         }
       ]
     }
@@ -465,7 +476,7 @@
     }
   ],
   "resume": {
-    "role": "Web Developer (Frontend / Backend / Fullstack)",
+    "role": "Web Developer (Frontend / Fullstack / Backend)",
     "phone": "+7 993 676-10-75",
     "workFormat": {
       "ru": "удалённо, полная занятость",

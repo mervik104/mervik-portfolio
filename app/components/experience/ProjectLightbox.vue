@@ -3,7 +3,8 @@
         <Transition
             enter-active-class="transition duration-250 ease-out" enter-from-class="opacity-0" enter-to-class="opacity-100"
             leave-active-class="transition duration-200 ease-in" leave-from-class="opacity-100" leave-to-class="opacity-0">
-            <div v-if="open" class="fixed inset-0 z-[100] flex flex-col bg-neutral-950/95 backdrop-blur-md"
+            <div v-if="open" data-lenis-prevent
+                class="fixed inset-0 z-100 flex flex-col bg-neutral-950/95 backdrop-blur-md"
                 role="dialog" aria-modal="true" :aria-label="title" @click.self="close">
                 <header class="flex items-center justify-between gap-4 border-b border-neutral-800/70 px-4 py-3 md:px-6">
                     <div class="min-w-0">

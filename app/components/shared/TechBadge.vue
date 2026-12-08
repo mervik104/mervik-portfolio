@@ -20,6 +20,7 @@
 import { computed, ref, watch } from 'vue'
 import { stack } from '@/data/stack'
 import { iconPath } from '@/utils/iconPath'
+import { TECH_LINK_BY_NAME } from '@/data/techLinks'
 
 const props = withDefaults(defineProps<{
     name: string
@@ -38,45 +39,8 @@ const iconSize = computed(() => props.size === 'md' ? 18 : 14)
 
 const FALLBACK_ICON = 'mdi:code-tags'
 
-const OFFICIAL_URLS: Record<string, string> = {
-    'JavaScript': 'https://developer.mozilla.org/docs/Web/JavaScript',
-    'TypeScript': 'https://www.typescriptlang.org/',
-    'React': 'https://react.dev/',
-    'Vue.js': 'https://vuejs.org/',
-    'Nuxt.js': 'https://nuxt.com/',
-    'Redux': 'https://redux.js.org/',
-    'Pinia': 'https://pinia.vuejs.org/',
-    'Zustand': 'https://zustand.docs.pmnd.rs/',
-    'HTML5': 'https://developer.mozilla.org/docs/Web/HTML',
-    'CSS': 'https://developer.mozilla.org/docs/Web/CSS',
-    'SCSS': 'https://sass-lang.com/',
-    'Tailwind CSS': 'https://tailwindcss.com/',
-    'Node.js': 'https://nodejs.org/',
-    'Payload CMS': 'https://payloadcms.com/',
-    'Express.js': 'https://expressjs.com/',
-    'MongoDB': 'https://www.mongodb.com/',
-    'SQLite': 'https://www.sqlite.org/',
-    'SurrealDB': 'https://surrealdb.com/',
-    'REST API': 'https://developer.mozilla.org/docs/Glossary/REST',
-    'Vite': 'https://vite.dev/',
-    'Vitest': 'https://vitest.dev/',
-    'Git': 'https://git-scm.com/',
-    'Npm': 'https://www.npmjs.com/',
-    'Bun': 'https://bun.sh/',
-    'Yarn': 'https://yarnpkg.com/',
-    'Cloudflare Workers': 'https://workers.cloudflare.com/',
-    'Cloudflare': 'https://www.cloudflare.com/',
-    'WebRTC': 'https://webrtc.org/',
-    'PWA': 'https://web.dev/explore/progressive-web-apps',
-    'WebSocket': 'https://developer.mozilla.org/docs/Web/API/WebSockets_API',
-    'Telegram Bot': 'https://core.telegram.org/bots',
-}
+const url = computed(() => TECH_LINK_BY_NAME.get(props.name.trim().toLowerCase()))
 
-const urlByTech = new Map(
-    Object.entries(OFFICIAL_URLS).map(([name, url]) => [name.toLowerCase(), url] as const)
-)
-
-const url = computed(() => urlByTech.get(props.name.trim().toLowerCase()))
 
 const iconByName = new Map(
     stack.flatMap(category => category.items.map(tech => [tech.name, tech.icon] as const))

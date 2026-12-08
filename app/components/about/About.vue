@@ -1,43 +1,55 @@
 <template>
-    <section class="mb-16 md:mb-24 max-w-4xl reveal reveal-delay-2">
-        <div class="section-heading flex items-center gap-4 mb-6">
-            <span class="h-px w-10 bg-red-600 shrink-0" />
-            <h2 class="font-display text-xl md:text-2xl tracking-widest uppercase text-neutral-200">
-                {{ t('about.title') }}
-            </h2>
+    <section ref="rootEl" data-gsap-pending class="mb-16 md:mb-24 max-w-4xl">
+        <SectionHeading :title="t('about.title')" class="mb-6" data-about-fade />
+
+        <div ref="textEl" :key="locale" class="about-text grid grid-cols-1 gap-4 md:grid-cols-2">
+            <!-- Лид: первый абзац разбит на крупный тезис и описание -->
+            <div v-if="leadSegments.length"
+                class="about-block about-lead relative overflow-hidden rounded-2xl border border-neutral-800/60 border-l-[3px] border-l-red-500 bg-neutral-900/25 p-5 md:col-span-2 md:p-6">
+                <span class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_0%_0%,rgba(239,68,68,0.08),transparent_42%)]"
+                    aria-hidden="true" />
+
+                <div class="relative z-10">
+                    <p class="text-pretty text-[0.9rem] leading-[1.6] text-neutral-400 md:text-base">
+                        <span class="font-sans text-[1.15rem] font-bold leading-[1.3] text-white md:text-[1.45rem]">{{ leadHeading }}</span><RichText :segments="leadSegments" />
+                    </p>
+                </div>
+            </div>
+
+            <div v-for="(para, i) in cardParagraphs" :key="i + 1"
+                class="about-block rounded-2xl border border-neutral-800/60 bg-neutral-900/25 p-4 md:p-5">
+                <h3 class="mb-2.5 font-mono text-[10px] uppercase tracking-[0.22em] text-red-500">
+                    {{ sectionTitles[i] }}
+                </h3>
+                <p class="text-pretty text-[14px] md:text-[15px] leading-relaxed text-neutral-300">
+                    <RichText :segments="para" />
+                </p>
+            </div>
+
+            <div class="about-block rounded-2xl border border-neutral-800/60 bg-neutral-900/25 p-4 md:p-5">
+                <h3 class="mb-2.5 font-mono text-[10px] uppercase tracking-[0.22em] text-red-500">
+                    {{ about.integrations.title[locale] }}
+                </h3>
+                <p class="text-pretty text-[14px] md:text-[15px] leading-relaxed text-neutral-300">
+                    <RichText :segments="integrationSegments" />
+                </p>
+            </div>
         </div>
 
-        <div
-            class="about-text text-neutral-300 hyphens-auto leading-relaxed text-[15px] md:text-base md:columns-2 md:gap-10 [&>p]:mb-4 [&>p]:break-inside-avoid">
-            <p v-for="(para, i) in paragraphs" :key="i" class="text-pretty">
-                <template v-for="(seg, j) in para" :key="j">
-                    <a v-if="seg.href" :href="seg.href" :class="seg.class" target="_blank"
-                        rel="noopener noreferrer">{{ seg.text }}</a>
-                    <span v-else-if="seg.class" :class="seg.class">{{ seg.text }}</span>
-                    <template v-else>{{ seg.text }}</template>
-                </template>
-            </p>
-        </div>
-
-        <blockquote
+        <blockquote data-about-fade
             class="relative mt-8 rounded-2xl border border-red-950/60 bg-linear-to-br from-red-950/15 via-neutral-950 to-neutral-950 p-5 md:p-6">
             <span class="absolute left-0 top-5 bottom-5 w-px bg-red-600/60" aria-hidden="true" />
             <p class="text-pretty text-neutral-300 text-sm md:text-[15px] leading-relaxed">
-                <template v-for="(seg, j) in approach" :key="j">
-                    <a v-if="seg.href" :href="seg.href" :class="seg.class" target="_blank"
-                        rel="noopener noreferrer">{{ seg.text }}</a>
-                    <span v-else-if="seg.class" :class="seg.class">{{ seg.text }}</span>
-                    <template v-else>{{ seg.text }}</template>
-                </template>
+                <RichText :segments="approach" />
             </p>
         </blockquote>
 
         <div class="mt-10">
-            <h3 class="font-mono text-red-500 text-xs uppercase tracking-[0.25em] mb-4">
+            <h3 class="font-mono text-red-500 text-xs uppercase tracking-[0.25em] mb-4" data-about-fade>
                 {{ t('about.focusTitle') }}
             </h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div v-for="(item, i) in about.focus" :key="i"
+                <div v-for="(item, i) in about.focus" :key="i" data-about-fade
                     class="group rounded-2xl border border-neutral-800/80 bg-neutral-900/40 p-4 transition-colors duration-300 hover:border-red-800/60 hover:bg-neutral-900/70">
                     <div class="flex items-center gap-3">
                         <span
@@ -58,29 +70,50 @@
 </template>
 
 <script lang="ts" setup>
+import { ref } from 'vue'
 import { content } from '@/data/content'
+import { aboutHighlights } from '@/data/aboutHighlights'
 import FocusIcon from './FocusIcon.vue'
+import SectionHeading from '@/components/shared/SectionHeading.vue'
+import RichText from '@/components/shared/RichText.vue'
+import { useGsapScene } from '@/composables/useGsapScene'
+import { createAboutScene } from '@/animations/about'
 
 const { t, locale } = useI18n()
 const { parse } = useRichText()
 
 const about = content.about
 
-const highlights = {
-    vue: { text: 'Vue.js', class: 'text-red-400', href: 'https://vuejs.org' },
-    nuxt: { text: 'Nuxt', class: 'text-red-400', href: 'https://nuxt.com' },
-    react: { text: 'React', class: 'text-red-400', href: 'https://react.dev' },
-    ts: { text: 'TypeScript', class: 'text-red-400', href: 'https://www.typescriptlang.org' },
-    restApi: { text: 'REST API', class: 'text-red-400', href: 'https://ru.wikipedia.org/wiki/REST' },
-    mongodb: { text: 'MongoDB', class: 'text-red-400', href: 'https://www.mongodb.com' },
-    sqlite: { text: 'SQLite', class: 'text-red-400', href: 'https://www.sqlite.org' },
-    payloadCms: { text: 'Payload CMS', class: 'text-red-400', href: 'https://payloadcms.com' },
-    expressJs: { text: 'Express.js', class: 'text-red-400', href: 'https://expressjs.com' },
-}
+const cardParagraphs = computed(() => parse(about.p1[locale.value], aboutHighlights).slice(1))
 
-const paragraphs = computed(() => parse(about.p1[locale.value], highlights))
+const leadHeading = computed(() => locale.value === 'en'
+    ? "I'm a web developer"
+    : 'Я веб-разработчик')
+
+const leadSegments = computed(() => {
+    const firstParagraph = (about.p1[locale.value].split('\n\n')[0] ?? '').trim()
+    const heading = leadHeading.value
+    const body = firstParagraph.startsWith(heading)
+        ? firstParagraph.slice(heading.length)
+        : firstParagraph
+
+    return parse(body, aboutHighlights).flat()
+})
+
 const approach = computed(() =>
-    parse(about.p2[locale.value], highlights)
+    parse(about.p2[locale.value], aboutHighlights)
         .flatMap((paragraph, index) => index === 0 ? paragraph : [{ text: ' ' }, ...paragraph])
 )
+
+const sectionTitles = computed(() => about.sectionTitles[locale.value === 'en' ? 'en' : 'ru'])
+const integrationSegments = computed(() =>
+    parse(about.integrations.text[locale.value], aboutHighlights).flat()
+)
+
+const rootEl = ref<HTMLElement | null>(null)
+const textEl = ref<HTMLElement | null>(null)
+
+const scene = createAboutScene({ root: rootEl, text: textEl })
+
+useGsapScene({ root: rootEl, scene, rebuildOnLocale: true })
 </script>

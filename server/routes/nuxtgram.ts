@@ -1,3 +1,4 @@
 import { NUXTGRAM } from '../../app/data/contacts'
+import { redirectTo } from '../utils/redirect'
 
-export default defineEventHandler((event) => sendRedirect(event, NUXTGRAM))
+export default defineEventHandler(event => redirectTo(event, NUXTGRAM))

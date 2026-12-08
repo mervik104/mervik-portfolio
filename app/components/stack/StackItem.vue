@@ -17,14 +17,11 @@
 
 <script lang="ts" setup>
 import TechBadge from '../shared/TechBadge.vue'
+import type { StackCategory } from '@/data/content'
 
 const { locale } = useI18n()
 
 defineProps<{
-    item: {
-        key: string
-        label: { ru: string; en: string }
-        items: { name: string; icon: string }[]
-    }
+    item: StackCategory
 }>()
 </script>

@@ -3,7 +3,7 @@
         class="fixed right-5 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-end gap-4 lg:flex">
         <a v-for="section in sections" :key="section.id" :href="`#${section.id}`"
             class="group relative flex items-center py-0.5" :aria-current="active === section.id ? 'true' : undefined"
-            @click.prevent="scrollTo(section.id)">
+            @click.prevent="scrollToSection(section.id)">
             <span class="pointer-events-none absolute right-4 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.2em] transition-opacity duration-200 opacity-0 group-hover:opacity-100"
                 :class="active === section.id ? 'text-red-500' : 'text-neutral-300'">
                 {{ section.label }}
@@ -24,13 +24,11 @@ const props = defineProps<{
 }>()
 
 const active = ref(props.sections[0]?.id)
+const { scrollTo } = useSmoothScroll()
 
-function scrollTo(id: string) {
-    const el = document.getElementById(id)
-    if (!el) return
-
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+function scrollToSection(id: string) {
+    if (!document.getElementById(id)) return
+    scrollTo(`#${id}`)
     active.value = id
 }
 

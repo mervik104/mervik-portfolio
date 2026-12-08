@@ -141,11 +141,10 @@
 import { NAME, PHOTO, resumeEn, resumeRu } from '@/data/resume'
 import { experience } from '@/data/experience'
 import { stack } from '@/data/stack'
-import { GITHUB, MAIL, TELEGRAM } from '@/data/contacts'
-import TelegramIcon from '@/components/icons/TelegramIcon.vue'
+import { CONTACT_LINKS } from '@/data/contactLinks'
 import GithubIcon from '@/components/icons/GithubIcon.vue'
-import MailIcon from '@/components/icons/MailIcon.vue'
 import SiteIcon from '@/components/icons/SiteIcon.vue'
+import { prettyHost } from '@/utils/url'
 
 definePageMeta({ layout: 'resume' })
 
@@ -164,13 +163,7 @@ const allTech = computed(() => stack.flatMap(cat => cat.items.map(i => i.name)))
 
 const phoneHref = computed(() => `tel:${data.value.phone.replace(/[^+\d]/g, '')}`)
 
-const prettyHost = (url: string) => new URL(url, 'https://mervik.ru').hostname.replace(/^www\./, '')
-
-const contacts = [
-    { key: 'contacts.telegram', href: TELEGRAM, icon: TelegramIcon },
-    { key: 'contacts.github', href: GITHUB, icon: GithubIcon },
-    { key: 'contacts.mail', href: MAIL, icon: MailIcon },
-]
+const contacts = CONTACT_LINKS
 
 useHead({
     title: computed(() => `${t('resume.pageTitle')} — ${NAME}`),

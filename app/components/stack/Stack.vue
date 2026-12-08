@@ -1,21 +1,27 @@
 <template>
-    <section class="mb-16 md:mb-24 reveal reveal-delay-3">
-        <div class="section-heading flex items-center gap-4 mb-8 md:mb-10">
-            <span class="h-px w-10 bg-red-600 shrink-0" />
-            <h2 class="font-display text-xl md:text-2xl tracking-widest uppercase text-neutral-200">
-                {{ t('stack.title') }}
-            </h2>
-        </div>
+    <section ref="rootEl" data-gsap-pending class="mb-16 md:mb-24">
+        <SectionHeading :title="t('stack.title')" class="mb-8 md:mb-10" data-stack-fade />
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
-            <StackItem :item="item" v-for="item in stack" :key="item.key" />
+        <div ref="gridEl" class="flex flex-col gap-7">
+            <StackItem v-for="item in stack" :key="item.key" :item="item" />
         </div>
     </section>
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue'
 import { stack } from '@/data/stack';
 import StackItem from './StackItem.vue'
+import SectionHeading from '@/components/shared/SectionHeading.vue'
+import { useGsapScene } from '@/composables/useGsapScene'
+import { createStackScene } from '@/animations/stack'
 
 const { t } = useI18n()
+
+const rootEl = ref<HTMLElement | null>(null)
+const gridEl = ref<HTMLElement | null>(null)
+
+const scene = createStackScene({ root: rootEl, grid: gridEl })
+
+useGsapScene({ root: rootEl, scene })
 </script>

@@ -8,6 +8,7 @@ export default defineNuxtConfig({
 
   nitro: {
     preset: 'static',
+    static: true,
     prerender: {
       routes: [
         '/',
@@ -50,6 +51,14 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
   vite: {
+    build: {
+      rollupOptions: {
+        onwarn(warning, warn) {
+          if (String(warning?.message).includes('Sourcemap is likely to be incorrect')) return
+          warn(warning)
+        },
+      },
+    },
     plugins: [
       tailwindcss(),
     ],
@@ -84,6 +93,7 @@ export default defineNuxtConfig({
     const path = window.location.pathname;
     if (path.includes('/resume/')) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(max-width: 767px)').matches) return;
     if (window.sessionStorage.getItem('intro_played') === 'true') return;
     document.documentElement.classList.add('intro-pending');
     window.setTimeout(() => {

@@ -1,14 +1,13 @@
 import { onMounted, onUnmounted } from 'vue'
 import type { Ref } from 'vue'
-import { tsParticles, type Container, type ISourceOptions } from '@tsparticles/engine'
-import { loadExternalGrabInteraction } from '@tsparticles/interaction-external-grab'
-import { loadLinksPreset } from '@tsparticles/preset-links'
+import type { Container, ISourceOptions } from '@tsparticles/engine'
 
 const RED = '#ef4444'
 
 export function useParticles(host: Ref<HTMLElement | null>) {
     let container: Container | null = null
     let initTimer = 0
+    let loadHandler: (() => void) | null = null
     let disposed = false
 
     async function init() {
@@ -22,6 +21,16 @@ export function useParticles(host: Ref<HTMLElement | null>) {
         const reduceMotion =
             typeof window.matchMedia === 'function' &&
             window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+        // tsparticles грузится только после проверки ширины и только на клиенте.
+        // На мобильных эти чанки не запрашиваются вообще.
+        const [{ tsParticles }, { loadExternalGrabInteraction }, { loadLinksPreset }] = await Promise.all([
+            import('@tsparticles/engine'),
+            import('@tsparticles/interaction-external-grab'),
+            import('@tsparticles/preset-links'),
+        ])
+
+        if (disposed || window.innerWidth < 1200) return
 
         await loadLinksPreset(tsParticles)
         await loadExternalGrabInteraction(tsParticles)
@@ -42,7 +51,7 @@ export function useParticles(host: Ref<HTMLElement | null>) {
             background: { color: 'transparent' },
             particles: {
                 number: {
-                    value: Math.min(300, Math.max(100, Math.floor(area / 18000))),
+                    value: Math.min(420, Math.max(160, Math.floor(area / 13000))),
                     density: { enable: false },
                 },
                 paint: {
@@ -50,10 +59,10 @@ export function useParticles(host: Ref<HTMLElement | null>) {
                     fill: {
                         enable: true,
                         color: { value: RED },
-                        opacity: { min: 0.3, max: 0.8 },
+                        opacity: { min: 0.45, max: 0.95 },
                     },
                 },
-                size: { value: { min: 1.5, max: 3.5 } },
+                size: { value: { min: 1.8, max: 4 } },
                 move: {
                     enable: !reduceMotion,
                     speed: reduceMotion ? 0 : { min: 0.25, max: 0.5 },
@@ -61,9 +70,9 @@ export function useParticles(host: Ref<HTMLElement | null>) {
                 },
                 links: {
                     enable: true,
-                    distance: 130,
+                    distance: 155,
                     color: RED,
-                    opacity: 0.4,
+                    opacity: 0.62,
                     width: 1,
                 },
             },
@@ -83,11 +92,16 @@ export function useParticles(host: Ref<HTMLElement | null>) {
 
         // после полной загрузки шрифтов высота документа могла измениться —
         // пересоздаём, чтобы частицы покрыли весь документ
-        window.addEventListener('load', onLoad, { once: true })
-    }
+        const onLoad = () => {
+            void tsParticles.refresh()
+        }
 
-    function onLoad() {
-        void tsParticles.refresh()
+        loadHandler = onLoad
+        if (document.readyState === 'complete') {
+            window.setTimeout(onLoad, 150)
+        } else {
+            window.addEventListener('load', onLoad, { once: true })
+        }
     }
 
     onMounted(() => {
@@ -100,7 +114,7 @@ export function useParticles(host: Ref<HTMLElement | null>) {
     onUnmounted(() => {
         disposed = true
         clearTimeout(initTimer)
-        window.removeEventListener('load', onLoad)
+        if (loadHandler) window.removeEventListener('load', loadHandler)
         container?.destroy()
         container = null
     })

@@ -8,6 +8,8 @@ const OUTPUT_DIR = resolve(__dirname, '../public/icons')
 
 // Iconify отдаёт монохромные иконки чёрным — на тёмном фоне их не видно.
 const ICON_COLORS = {
+    'mdi:api': '#f87171',
+    'simple-icons:hono': '#ff5c00',
     'simple-icons:payloadcms': '#e5422b',
     'simple-icons:vitest': '#729b1b',
     'simple-icons:cloudflareworkers': '#f48120',

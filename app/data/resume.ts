@@ -16,21 +16,23 @@ export const LOGO = content.meta.logo
 export const PDF_RU = content.meta.pdfRu
 export const PDF_EN = content.meta.pdfEn
 
-export const resumeRu: ResumeData = {
+const resumeBase = {
     role: content.resume.role,
     phone: content.resume.phone,
+    englishLevel: content.resume.englishLevel,
+}
+
+export const resumeRu: ResumeData = {
+    ...resumeBase,
     workFormat: content.resume.workFormat.ru,
     timezone: content.resume.timezone.ru,
-    englishLevel: content.resume.englishLevel,
     summary: content.resume.summary.ru,
 }
 
 export const resumeEn: ResumeData = {
-    role: content.resume.role,
-    phone: content.resume.phone,
+    ...resumeBase,
     workFormat: content.resume.workFormat.en,
     timezone: content.resume.timezone.en,
-    englishLevel: content.resume.englishLevel,
     summary: content.resume.summary.en,
 }
 
