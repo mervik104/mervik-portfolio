@@ -56,7 +56,7 @@
                             </a>
                         </li>
                         <li>
-                            <a href="/" target="_blank" rel="noopener noreferrer"
+                            <a href="https://mervik.ru/" target="_blank" rel="noopener noreferrer"
                                 class="flex items-center gap-2.5 text-neutral-700 transition-colors hover:text-red-700">
                                 <span class="shrink-0 leading-none text-red-600">
                                     <SiteIcon class="h-4 w-4" />

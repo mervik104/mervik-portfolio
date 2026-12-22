@@ -19,6 +19,8 @@ const CHROME_CANDIDATES = [
   '/usr/bin/chromium-browser',
 ].filter(Boolean)
 
+const SITE_URL = 'https://mervik.ru'
+
 const TARGETS = [
   { url: '/resume/ru', file: 'Boris_Stepanenko_CV_ru.pdf', lang: 'ru' },
   { url: '/resume/en', file: 'Boris_Stepanenko_CV_en.pdf', lang: 'en' },
@@ -129,6 +131,15 @@ async function main() {
       const page = await browser.newPage()
       await page.goto(`${base}${target.url}`, { waitUntil: 'networkidle0', timeout: 60_000 })
       await page.evaluateHandle('document.fonts.ready')
+      // ссылки в PDF должны вести на боевой домен, а не на локальный сервер сборки
+      await page.evaluate((siteUrl) => {
+        const baseTag = document.createElement('base')
+        baseTag.href = `${siteUrl}/`
+        document.head.prepend(baseTag)
+        document.querySelectorAll('a[href^="/"]').forEach((a) => {
+          a.setAttribute('href', new URL(a.getAttribute('href'), siteUrl).href)
+        })
+      }, SITE_URL)
 
       const pdf = await page.pdf({
         format: 'A4',
