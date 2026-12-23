@@ -102,8 +102,37 @@ function compensateViewport(card: HTMLElement | undefined, beforeTop: number, al
     }
 }
 
+const MOBILE_SCROLL_OFFSET = 24
+
+function revealCollapsedCardOnMobile(card: HTMLElement | undefined) {
+    if (!card || !card.isConnected) return
+
+    const rect = card.getBoundingClientRect()
+    if (rect.top >= 0) return
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const targetTop = Math.max(0, window.scrollY + rect.top - MOBILE_SCROLL_OFFSET)
+
+    window.scrollTo({
+        top: targetTop,
+        left: 0,
+        behavior: reduceMotion ? 'auto' : 'smooth',
+    })
+}
+
 async function applyExpansion(nextSlug: string | null) {
     const card = cardBySlug(nextSlug ?? expandedSlug.value)
+
+    if (!isDesktop.value) {
+        const isClosing = nextSlug === null
+
+        expandedSlug.value = nextSlug
+        await nextTick()
+
+        if (isClosing) revealCollapsedCardOnMobile(card)
+        return
+    }
+
     const beforeTop = card?.getBoundingClientRect().top ?? 0
     const allowSnapToTop = isDesktop.value || nextSlug === null
 

@@ -155,7 +155,7 @@ function onFocusOut(event: FocusEvent) {
 
 const card = tv({
     base: [
-        'group spotlight relative flex flex-col overflow-hidden rounded-2xl border',
+        'group spotlight relative flex flex-col overflow-hidden rounded-2xl border [overflow-anchor:none]',
         'bg-neutral-950',
         'transition-[transform,border-color,box-shadow] duration-300',
         'motion-safe:hover:-translate-y-0.5',
