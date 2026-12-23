@@ -1,8 +1,8 @@
 <template>
-    <section ref="rootEl" data-gsap-pending class="mb-16 md:mb-24 max-w-4xl">
-        <SectionHeading :title="t('about.title')" class="mb-6" data-about-fade />
+    <section class="mb-16 md:mb-24 max-w-4xl">
+        <SectionHeading :title="t('about.title')" class="mb-6" />
 
-        <div ref="textEl" :key="locale" class="about-text grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div :key="locale" class="about-text grid grid-cols-1 gap-4 md:grid-cols-2">
             <!-- Лид: первый абзац разбит на крупный тезис и описание -->
             <div v-if="leadSegments.length"
                 class="about-block about-lead relative overflow-hidden rounded-2xl border border-neutral-800/60 border-l-[3px] border-l-red-500 bg-neutral-900/25 p-5 md:col-span-2 md:p-6">
@@ -10,7 +10,7 @@
                     aria-hidden="true" />
 
                 <div class="relative z-10">
-                    <p class="text-pretty text-[0.9rem] leading-[1.6] text-neutral-400 md:text-base">
+                    <p class="text-pretty text-[0.9rem] leading-[1.6] text-neutral-300 md:text-base">
                         <span class="font-sans text-[1.15rem] font-bold leading-[1.3] text-white md:text-[1.45rem]">{{ leadHeading }}</span><RichText :segments="leadSegments" />
                     </p>
                 </div>
@@ -36,7 +36,7 @@
             </div>
         </div>
 
-        <blockquote data-about-fade
+        <blockquote
             class="relative mt-8 rounded-2xl border border-red-950/60 bg-linear-to-br from-red-950/15 via-neutral-950 to-neutral-950 p-5 md:p-6">
             <span class="absolute left-0 top-5 bottom-5 w-px bg-red-600/60" aria-hidden="true" />
             <p class="text-pretty text-neutral-300 text-sm md:text-[15px] leading-relaxed">
@@ -45,11 +45,11 @@
         </blockquote>
 
         <div class="mt-10">
-            <h3 class="font-mono text-red-500 text-xs uppercase tracking-[0.25em] mb-4" data-about-fade>
+            <h3 class="font-mono text-red-500 text-xs uppercase tracking-[0.25em] mb-4">
                 {{ t('about.focusTitle') }}
             </h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div v-for="(item, i) in about.focus" :key="i" data-about-fade
+                <div v-for="(item, i) in about.focus" :key="i"
                     class="group rounded-2xl border border-neutral-800/80 bg-neutral-900/40 p-4 transition-colors duration-300 hover:border-red-800/60 hover:bg-neutral-900/70">
                     <div class="flex items-center gap-3">
                         <span
@@ -70,14 +70,11 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue'
 import { content } from '@/data/content'
 import { aboutHighlights } from '@/data/aboutHighlights'
 import FocusIcon from './FocusIcon.vue'
 import SectionHeading from '@/components/shared/SectionHeading.vue'
 import RichText from '@/components/shared/RichText.vue'
-import { useGsapScene } from '@/composables/useGsapScene'
-import { createAboutScene } from '@/animations/about'
 
 const { t, locale } = useI18n()
 const { parse } = useRichText()
@@ -109,11 +106,4 @@ const sectionTitles = computed(() => about.sectionTitles[locale.value === 'en' ?
 const integrationSegments = computed(() =>
     parse(about.integrations.text[locale.value], aboutHighlights).flat()
 )
-
-const rootEl = ref<HTMLElement | null>(null)
-const textEl = ref<HTMLElement | null>(null)
-
-const scene = createAboutScene({ root: rootEl, text: textEl })
-
-useGsapScene({ root: rootEl, scene, rebuildOnLocale: true })
 </script>

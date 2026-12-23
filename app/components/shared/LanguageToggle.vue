@@ -1,6 +1,6 @@
 <template>
     <div
-        class="flex items-center rounded-full border border-neutral-800 bg-neutral-900/60 backdrop-blur-xl p-1 font-mono text-xs uppercase tracking-widest"
+        class="flex items-center rounded-full border border-neutral-800 bg-neutral-900/90 p-1 font-mono text-xs uppercase tracking-widest"
         role="group"
         :aria-label="t('language.title')">
         <button
@@ -38,7 +38,7 @@ const langButton = tv({
     variants: {
         active: {
             true: 'bg-red-600 text-white shadow-[0_0_12px_rgba(220,38,38,0.35)]',
-            false: 'text-neutral-400 hover:text-white',
+            false: 'text-neutral-300 hover:text-white',
         },
     },
 })

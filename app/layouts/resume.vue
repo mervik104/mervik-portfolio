@@ -31,11 +31,11 @@
             {{ t('resume.downloadEn') }}
           </a>
           <NuxtLink to="/" :aria-label="t('resume.backToSite')"
-            class="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 px-3 py-1.5 text-xs tracking-wide text-neutral-500 transition-colors duration-200 hover:border-red-200 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 sm:hidden">
+            class="inline-flex items-center gap-1.5 rounded-xl border border-neutral-200 px-3 py-1.5 text-xs tracking-wide text-neutral-600 transition-colors duration-200 hover:border-red-200 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 sm:hidden">
             ←
           </NuxtLink>
           <NuxtLink to="/"
-            class="hidden items-center gap-1.5 rounded-xl border border-neutral-200 px-3 py-1.5 text-xs tracking-wide text-neutral-500 transition-colors duration-200 hover:border-red-200 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 sm:inline-flex">
+            class="hidden items-center gap-1.5 rounded-xl border border-neutral-200 px-3 py-1.5 text-xs tracking-wide text-neutral-600 transition-colors duration-200 hover:border-red-200 hover:text-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 sm:inline-flex">
             ← {{ t('resume.backToSite') }}
           </NuxtLink>
         </div>
@@ -64,7 +64,7 @@ const langLink = tv({
     variants: {
         active: {
             true: 'bg-red-600 text-white shadow-[0_0_10px_rgba(220,38,38,0.3)]',
-            false: 'text-neutral-400 hover:text-neutral-900',
+            false: 'text-neutral-600 hover:text-neutral-900',
         },
     },
 })

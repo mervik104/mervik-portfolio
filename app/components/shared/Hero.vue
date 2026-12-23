@@ -48,12 +48,12 @@
             <a :href="activePdf" download rel="noopener noreferrer"
               class="inline-flex items-center gap-2 px-4 py-2.5 font-mono text-sm text-neutral-200 transition-colors duration-200 hover:bg-neutral-800/70 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-red-600">
               {{ t('hero.resumePdf') }}
-              <span class="text-[10px] text-neutral-500">{{ locale.toUpperCase() }}</span>
+              <span class="text-[10px] text-neutral-300">{{ locale.toUpperCase() }}</span>
               <span aria-hidden="true">↓</span>
             </a>
             <a :href="otherPdf" download rel="noopener noreferrer"
               :aria-label="`${t('hero.resumePdf')} ${otherLocale.toUpperCase()}`"
-              class="inline-flex items-center border-l border-neutral-800 px-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-500 transition-colors duration-200 hover:bg-neutral-800/70 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-red-600">
+              class="inline-flex items-center border-l border-neutral-800 px-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-300 transition-colors duration-200 hover:bg-neutral-800/70 hover:text-red-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-red-600">
               {{ otherLocale.toUpperCase() }}
             </a>
           </div>

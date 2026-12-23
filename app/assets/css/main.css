@@ -463,35 +463,4 @@ html.intro-skip #__nuxt {
     }
 }
 
-/* -------------------------------------------------------------------------- */
-/* View transitions for the project grid                                      */
-/* -------------------------------------------------------------------------- */
 
-::view-transition-group(*) {
-    animation-duration: 450ms;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
-}
-
-::view-transition-old(*),
-::view-transition-new(*) {
-    animation-duration: 220ms;
-}
-
-/* Snapshot the description at its final height instead of mid-transition. */
-.vt-active .experience-description {
-    transition: none !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    ::view-transition-group(*),
-    ::view-transition-old(*),
-    ::view-transition-new(*) {
-        animation: none !important;
-    }
-}

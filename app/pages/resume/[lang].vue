@@ -115,13 +115,13 @@
                         <p class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-sm text-neutral-600">
                             <span>{{ item.company[locale] }}</span>
                             <a v-if="item.website" :href="item.website" target="_blank" rel="noopener noreferrer"
-                                class="inline-flex items-center gap-1 text-neutral-500 transition-colors hover:text-red-700"
+                                class="inline-flex items-center gap-1 text-neutral-600 transition-colors hover:text-red-700"
                                 :title="item.website">
                                 <SiteIcon class="h-3.5 w-3.5" />
                                 <span class="text-xs">{{ prettyHost(item.website) }}</span>
                             </a>
                             <a v-if="item.github" :href="item.github" target="_blank" rel="noopener noreferrer"
-                                class="inline-flex items-center gap-1 text-neutral-500 transition-colors hover:text-red-700"
+                                class="inline-flex items-center gap-1 text-neutral-600 transition-colors hover:text-red-700"
                                 :title="item.github">
                                 <GithubIcon class="h-3.5 w-3.5" />
                                 <span class="text-xs">GitHub</span>

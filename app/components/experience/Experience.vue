@@ -3,17 +3,16 @@
         <SectionHeading :title="t('projects.title')" class="mb-8 md:mb-10" data-gsap-pending />
 
         <div ref="gridEl" data-gsap-pending class="grid grid-cols-1 items-stretch gap-5 [overflow-anchor:none] md:grid-cols-2">
-            <ExperienceCard v-for="(item, i) in displayProjects" :key="item.slug" :item="item"
-                :stable-index="stableIndexBySlug.get(item.slug) ?? i"
+            <ExperienceCard v-for="item in projects" :key="item.slug" :item="item"
                 :expanded="expandedSlug === item.slug"
                 :wide="isDesktop && expandedSlug === item.slug"
-                :class="{ 'md:col-span-2': isDesktop && expandedSlug === item.slug }" @toggle="toggleCard(item)"
-                @open-shot="openShot" />
+                :class="{ 'md:col-span-2': isDesktop && expandedSlug === item.slug }"
+                :style="{ order: cardOrder.get(item.slug) ?? 0 }" @toggle="toggleCard(item)" @open-shot="openShot" />
         </div>
 
         <!-- Education -->
         <div v-if="education" class="mt-10 reveal">
-            <h3 class="font-mono text-[11px] uppercase tracking-[0.22em] text-neutral-400 mb-3">
+            <h3 class="font-mono text-[11px] uppercase tracking-[0.22em] text-[#b8b8b8] mb-3">
                 {{ t('projects.educationNote') }}
             </h3>
 
@@ -28,7 +27,7 @@
                     <span class="font-display text-xl tracking-wide text-neutral-200">
                         {{ education.company[locale] }}
                     </span>
-                    <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-neutral-400">
+                    <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#b8b8b8]">
                         {{ education.role[locale] }}
                     </span>
                     <span
@@ -79,12 +78,6 @@ const educationOpen = ref(false)
 
 let transitionRunning = false
 
-type ViewTransitionLike = { finished: Promise<void> }
-
-type DocumentWithViewTransition = Document & {
-    startViewTransition?: (callback: () => Promise<void> | void) => ViewTransitionLike
-}
-
 function cardBySlug(slug: string | null) {
     if (!slug) return
 
@@ -96,31 +89,28 @@ function cardBySlug(slug: string | null) {
     ) as HTMLElement | undefined
 }
 
-function compensateViewport(card: HTMLElement | undefined, beforeTop: number) {
+function compensateViewport(card: HTMLElement | undefined, beforeTop: number, allowSnapToTop = true) {
     if (!card) return
 
     const afterTop = card.getBoundingClientRect().top
     const deltaY = afterTop - beforeTop
+    const snapToTop = allowSnapToTop && beforeTop < 24 ? beforeTop - 24 : 0
+    const total = deltaY + snapToTop
 
-    if (Math.abs(deltaY) >= 0.5) {
-        window.scrollBy({ top: deltaY, left: 0, behavior: 'instant' })
-    }
-
-    // If the expanded card ended up above the safe top edge, ease it back.
-    const currentTop = card.getBoundingClientRect().top
-    if (currentTop < 24) {
-        window.scrollBy({ top: currentTop - 24, left: 0, behavior: 'instant' })
+    if (Math.abs(total) >= 0.5) {
+        window.scrollBy({ top: total, left: 0, behavior: 'instant' })
     }
 }
 
 async function applyExpansion(nextSlug: string | null) {
     const card = cardBySlug(nextSlug ?? expandedSlug.value)
     const beforeTop = card?.getBoundingClientRect().top ?? 0
+    const allowSnapToTop = isDesktop.value || nextSlug === null
 
     expandedSlug.value = nextSlug
     await nextTick()
 
-    compensateViewport(card, beforeTop)
+    compensateViewport(card, beforeTop, allowSnapToTop)
 }
 
 function toggleCard(item: Experience) {
@@ -134,39 +124,16 @@ function toggleCard(item: Experience) {
     }
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const doc = document as DocumentWithViewTransition
 
     if (reduceMotion || !isDesktop.value) {
         void applyExpansion(nextSlug)
         return
     }
 
-    if (doc.startViewTransition) {
-        transitionRunning = true
-        document.documentElement.classList.add('vt-active')
-
-        try {
-            const transition = doc.startViewTransition(async () => {
-                await applyExpansion(nextSlug)
-            })
-
-            transition.finished.finally(() => {
-                document.documentElement.classList.remove('vt-active')
-                transitionRunning = false
-            })
-        } catch {
-            document.documentElement.classList.remove('vt-active')
-            transitionRunning = false
-            void applyExpansion(nextSlug)
-        }
-
-        return
-    }
-
     void flipFallback(nextSlug)
 }
 
-// Browsers without the View Transitions API still get a smooth FLIP reflow.
+// Smooth FLIP reflow without View Transitions snapshots (avoids capture stalls).
 async function flipFallback(nextSlug: string | null) {
     const grid = gridEl.value
     const card = cardBySlug(nextSlug ?? expandedSlug.value)
@@ -177,26 +144,39 @@ async function flipFallback(nextSlug: string | null) {
     }
 
     transitionRunning = true
-    const beforeTop = card.getBoundingClientRect().top
     const cards = Array.from(grid.children) as HTMLElement[]
     const before = new Map(cards.map(el => [el, el.getBoundingClientRect()]))
 
     expandedSlug.value = nextSlug
     await nextTick()
 
-    // Compensate before measuring FLIP deltas so the clicked card stays put
-    // and the animations start from the final viewport position.
-    compensateViewport(card, beforeTop)
+    const after = new Map(cards.map(el => [el, el.getBoundingClientRect()]))
+
+    const beforeCard = before.get(card)
+    const afterCard = after.get(card)
+    const allowSnapToTop = isDesktop.value || nextSlug === null
+    let scrollDelta = 0
+
+    if (beforeCard && afterCard) {
+        const deltaY = afterCard.top - beforeCard.top
+        const snapToTop = allowSnapToTop && beforeCard.top < 24 ? beforeCard.top - 24 : 0
+        const total = deltaY + snapToTop
+
+        if (Math.abs(total) >= 0.5) {
+            scrollDelta = total
+            window.scrollBy({ top: total, left: 0, behavior: 'instant' })
+        }
+    }
 
     const animations: Animation[] = []
 
     cards.forEach(el => {
         const oldRect = before.get(el)
-        if (!oldRect) return
+        const newRect = after.get(el)
+        if (!oldRect || !newRect) return
 
-        const newRect = el.getBoundingClientRect()
         const dx = oldRect.left - newRect.left
-        const dy = oldRect.top - newRect.top
+        const dy = oldRect.top - (newRect.top - scrollDelta)
         const sx = oldRect.width / newRect.width
         const sy = oldRect.height / newRect.height
 
@@ -228,27 +208,25 @@ async function flipFallback(nextSlug: string | null) {
 const projects = computed(() => experience.filter(item => item.status !== 'education'))
 const education = computed(() => experience.find(item => item.status === 'education'))
 
-const stableIndexBySlug = computed(() => new Map(projects.value.map((item, i) => [item.slug, i])))
-
-// Keep the expanded card in its original row: if it sits in the second
-// column, move it to the start of the row so it can span both columns
-// without leaving an empty cell behind.
-const displayProjects = computed(() => {
+// Keep the expanded card in its original row using CSS order instead of
+// moving DOM nodes: if it sits in the second column, place it at the start
+// of the row so it can span both columns without an empty cell.
+const cardOrder = computed(() => {
     const base = projects.value
+    const order = new Map(base.map((item, index) => [item.slug, index]))
     const slug = expandedSlug.value
-    if (!slug || !isDesktop.value) return base
+    if (!slug || !isDesktop.value) return order
 
     const index = base.findIndex(item => item.slug === slug)
-    if (index <= 0 || index % 2 === 0) return base
+    if (index <= 0 || index % 2 === 0) return order
 
-    const ordered = [...base]
-    const current = ordered[index]
-    const previous = ordered[index - 1]
-    if (!current || !previous) return base
+    const current = base[index]
+    const previous = base[index - 1]
+    if (!current || !previous) return order
 
-    ordered[index - 1] = current
-    ordered[index] = previous
-    return ordered
+    order.set(current.slug, index - 1)
+    order.set(previous.slug, index)
+    return order
 })
 
 const lightboxOpen = ref(false)

@@ -4,12 +4,12 @@
             enter-active-class="transition duration-250 ease-out" enter-from-class="opacity-0" enter-to-class="opacity-100"
             leave-active-class="transition duration-200 ease-in" leave-from-class="opacity-100" leave-to-class="opacity-0">
             <div v-if="open" data-lenis-prevent
-                class="fixed inset-0 z-100 flex flex-col bg-neutral-950/95 backdrop-blur-md"
+                class="fixed inset-0 z-100 flex flex-col bg-neutral-950/95"
                 role="dialog" aria-modal="true" :aria-label="title" @click.self="close">
                 <header class="flex items-center justify-between gap-4 border-b border-neutral-800/70 px-4 py-3 md:px-6">
                     <div class="min-w-0">
                         <p class="truncate font-display text-lg md:text-xl tracking-wider text-neutral-100">{{ title }}</p>
-                        <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">
+                        <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-[#b8b8b8]">
                             {{ currentIndex + 1 }} / {{ images.length }}
                         </p>
                     </div>
@@ -59,13 +59,13 @@
 
                 <footer class="border-t border-neutral-800/70 px-4 py-3 md:px-6">
                     <div class="flex items-center justify-between gap-4">
-                        <p class="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-neutral-400 sm:block">
+                        <p class="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-[#b8b8b8] sm:block">
                             {{ t('projects.lightboxHint') }}
                         </p>
                         <div class="flex items-center gap-2 overflow-x-auto scrollbar-none py-0.5">
                             <button v-for="(image, i) in images" :key="`${image}-${i}`" type="button"
                                 class="relative h-10 w-16 shrink-0 overflow-hidden rounded-md border transition-all"
-                                :class="i === currentIndex ? 'border-red-600 opacity-100' : 'border-neutral-800 opacity-50 hover:opacity-90'"
+                                :class="i === currentIndex ? 'border-red-600 opacity-100' : 'border-neutral-600/70 opacity-70 hover:opacity-100'"
                                 :aria-label="`${t('projects.shot')} ${i + 1}`"
                                 :aria-current="i === currentIndex ? 'true' : undefined" @click="currentIndex = i">
                                 <img :src="image" :alt="''" class="h-full w-full object-cover object-top"

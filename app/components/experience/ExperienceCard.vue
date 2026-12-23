@@ -1,6 +1,6 @@
 <template>
-    <article ref="tiltEl" :data-project="item.slug" :class="card({ commercial: isCommercial })" :style="{ viewTransitionName: `project-card-${stableIndex}` }" @pointermove="moveSpotlight"
-        @pointerenter="hovered = true" @pointerleave="hovered = false" @focusin="focused = true"
+    <article ref="tiltEl" :data-project="item.slug" :class="card({ commercial: isCommercial })" @pointermove="moveSpotlight"
+        @pointerenter="onPointerEnter" @pointerleave="onPointerLeave" @focusin="focused = true"
         @focusout="onFocusOut">
         <div :class="topLine({ commercial: isCommercial })" />
 
@@ -109,11 +109,9 @@ import TechBadge from '../shared/TechBadge.vue'
 
 const props = withDefaults(defineProps<{
     item: Experience
-    stableIndex?: number
     expanded?: boolean
     wide?: boolean
 }>(), {
-    stableIndex: 0,
     expanded: false,
     wide: false,
 })
@@ -134,7 +132,15 @@ const isExpanded = computed(() => props.expanded)
 
 const hovered = ref(false)
 const focused = ref(false)
-const autoplay = computed(() => hovered.value || focused.value)
+const autoplay = computed(() => !isExpanded.value && (hovered.value || focused.value))
+
+function onPointerEnter(event: PointerEvent) {
+    if (event.pointerType !== 'touch') hovered.value = true
+}
+
+function onPointerLeave(event: PointerEvent) {
+    if (event.pointerType !== 'touch') hovered.value = false
+}
 
 function onFocusOut(event: FocusEvent) {
     const next = event.relatedTarget as Node | null
@@ -150,7 +156,7 @@ function onFocusOut(event: FocusEvent) {
 const card = tv({
     base: [
         'group spotlight relative flex flex-col overflow-hidden rounded-2xl border',
-        'bg-neutral-950/80 backdrop-blur-xl',
+        'bg-neutral-950',
         'transition-[transform,border-color,box-shadow] duration-300',
         'motion-safe:hover:-translate-y-0.5',
     ].join(' '),
@@ -348,21 +354,24 @@ const needsToggle = ref(false)
 const textEl = ref<HTMLElement | null>(null)
 const tiltEl = ref<HTMLElement | null>(null)
 
-useTilt(tiltEl, 5)
+useTilt(tiltEl, 4, () => isExpanded.value)
 
 const collapsedHeight = ref(0)
 const fullHeight = ref(0)
+
+let cachedLineHeight = 0
 
 function measure() {
     const el = textEl.value
     if (!el) return
 
-    const styles = window.getComputedStyle(el)
-    const lineHeight = Number.parseFloat(styles.lineHeight)
+    if (!cachedLineHeight) {
+        const styles = window.getComputedStyle(el)
+        const lineHeight = Number.parseFloat(styles.lineHeight)
+        cachedLineHeight = Number.isFinite(lineHeight) && lineHeight > 0 ? lineHeight : 22
+    }
 
-    const line = Number.isFinite(lineHeight) && lineHeight > 0 ? lineHeight : 22
-
-    collapsedHeight.value = Math.ceil(line * 3)
+    collapsedHeight.value = Math.ceil(cachedLineHeight * 3)
     fullHeight.value = Math.max(el.scrollHeight, collapsedHeight.value)
     needsToggle.value = fullHeight.value > collapsedHeight.value + 1
 }
@@ -375,6 +384,7 @@ function toggle() {
 let resizeTimer = 0
 
 function onResize() {
+    cachedLineHeight = 0
     window.clearTimeout(resizeTimer)
     resizeTimer = window.setTimeout(measure, 120)
 }
@@ -402,7 +412,8 @@ watch(locale, () => {
 
 watch(() => props.item.description, () => nextTick(measure))
 
-watch(() => props.expanded, async () => {
+watch(() => props.expanded, async isExpanded => {
+    if (!isExpanded) return
     await nextTick()
     measure()
 })

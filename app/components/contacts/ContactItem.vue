@@ -1,6 +1,6 @@
 <template>
     <a :href="href" :target="isExternal ? '_blank' : undefined" :rel="isExternal ? 'noopener noreferrer' : undefined"
-        class="contact-link spotlight group flex items-center gap-3 rounded-xl border border-neutral-800 bg-neutral-950/60 p-4 backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-red-700/60 hover:bg-neutral-900/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950"
+        class="contact-link spotlight group flex items-center gap-3 rounded-xl border border-neutral-800 bg-neutral-950/60 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-red-700/60 hover:bg-neutral-900/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950"
         @pointermove="moveSpotlight">
         <span ref="innerEl" class="relative z-10 flex min-w-0 w-full items-center gap-3">
             <span
@@ -11,7 +11,7 @@
                 {{ text }}
             </span>
             <span
-                class="font-mono text-[10px] text-neutral-400 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-red-400"
+                class="font-mono text-[10px] text-[#b8b8b8] transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-red-400"
                 aria-hidden="true">↗</span>
         </span>
     </a>

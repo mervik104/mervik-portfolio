@@ -1,5 +1,5 @@
 <template>
-    <div ref="rootEl" class="group/preview relative" @pointermove="moveSpotlight">
+    <div ref="rootEl" class="group/preview relative">
         <div
             class="relative overflow-hidden rounded-xl border border-neutral-800 bg-neutral-900/80 shadow-[0_18px_50px_-24px_rgba(0,0,0,0.9)] ring-1 ring-white/5 transition-colors duration-300 group-hover/preview:border-red-800/50">
             <!-- Browser chrome -->
@@ -10,15 +10,15 @@
                     <span class="size-2 rounded-full bg-emerald-500/50" />
                 </span>
                 <span
-                    class="ml-1 flex min-w-0 flex-1 items-center gap-1.5 truncate rounded-md border border-neutral-800/80 bg-neutral-900/70 px-2 py-1 font-mono text-[9px] tracking-wide text-neutral-400">
+                    class="ml-1 flex min-w-0 flex-1 items-center gap-1.5 truncate rounded-md border border-neutral-800/80 bg-neutral-900/70 px-2 py-1 font-mono text-[9px] tracking-wide text-[#b8b8b8]">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                        class="size-2.5 shrink-0 text-neutral-400" aria-hidden="true">
+                        class="size-2.5 shrink-0 text-[#b8b8b8]" aria-hidden="true">
                         <rect x="5" y="10" width="14" height="10" rx="2" />
                         <path d="M8 10V7a4 4 0 0 1 8 0v3" />
                     </svg>
                     <span class="truncate">{{ host }}</span>
                 </span>
-                <span class="font-mono text-[9px] uppercase tracking-[0.18em] text-neutral-400">preview</span>
+                <span class="font-mono text-[9px] uppercase tracking-[0.18em] text-[#b8b8b8]">preview</span>
             </div>
 
             <!-- Media -->
@@ -32,7 +32,8 @@
 
                     <!-- Blurred backdrop: fills the frame when the image is contained -->
                     <img v-if="expanded || portrait[activeIndex]" :src="images[activeIndex]" alt="" aria-hidden="true"
-                        class="absolute inset-0 z-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl" />
+                        loading="lazy" decoding="async"
+                        class="preview-blur absolute inset-0 z-0 h-full w-full scale-110 object-cover opacity-35 blur-2xl" />
                 </template>
 
                 <!-- Fallback / loading mock -->
@@ -49,7 +50,7 @@
                                 class="grid size-12 md:size-16 place-items-center rounded-2xl border border-red-800/40 bg-red-950/30 font-display text-2xl md:text-3xl tracking-widest text-red-400/90">
                                 {{ initials }}
                             </span>
-                            <span class="font-mono text-[9px] md:text-[10px] uppercase tracking-[0.22em] text-neutral-400">
+                            <span class="font-mono text-[9px] md:text-[10px] uppercase tracking-[0.22em] text-[#b8b8b8]">
                                 {{ t('projects.previewSoon') }}
                             </span>
                         </div>
@@ -96,7 +97,7 @@
                             class="h-1.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600"
                             :class="i === activeIndex
                                 ? 'w-5 bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.7)]'
-                                : 'w-1.5 bg-white/30 hover:bg-white/60'"
+                                : 'w-1.5 bg-white/80 ring-1 ring-neutral-950/70 hover:bg-white'"
                             :aria-label="`${t('projects.shot')} ${i + 1}`"
                             :aria-current="i === activeIndex ? 'true' : undefined" @click.stop="goTo(i)" />
                     </div>
@@ -120,7 +121,6 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import type { Project } from '@/data/content'
 import { getProjectImages } from '@/utils/projectImages'
-import { moveSpotlight } from '@/utils/spotlight'
 import { prettyHost } from '@/utils/url'
 
 const props = withDefaults(defineProps<{
@@ -180,7 +180,7 @@ function imageClass(index: number) {
     const contained = props.expanded || portrait[index]
 
     return [
-        'gallery-img absolute inset-0 h-full w-full transition-all duration-[850ms] ease-out',
+        'gallery-img absolute inset-0 h-full w-full transition-[opacity,transform] duration-[850ms] ease-out',
         contained ? 'object-contain p-2 md:p-3' : 'object-cover object-top',
         index === activeIndex.value ? 'z-[2]' : 'z-[1]',
         !loaded[index]
@@ -239,7 +239,10 @@ function startTimer() {
     stopTimer()
 
     if (!props.autoplay || images.value.length < 2) return
-    if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (typeof window.matchMedia === 'function' && (
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        !window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    )) return
 
     timer = window.setInterval(() => {
         activeIndex.value = (activeIndex.value + 1) % images.value.length
@@ -288,6 +291,17 @@ onBeforeUnmount(stopTimer)
 </script>
 
 <style scoped>
+.preview-blur {
+    will-change: filter;
+}
+
+@media (hover: none), (pointer: coarse) {
+    .preview-blur {
+        filter: blur(20px);
+        will-change: auto;
+    }
+}
+
 .noise {
     position: absolute;
     inset: 0;

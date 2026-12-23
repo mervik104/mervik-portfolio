@@ -8,7 +8,7 @@
                 :class="active === section.id ? 'text-red-500' : 'text-neutral-300'">
                 {{ section.label }}
             </span>
-            <span class="block h-2 w-2 rounded-full bg-neutral-700 transition-all duration-300 group-hover:bg-red-500"
+            <span class="block h-2 w-2 rounded-full bg-neutral-500 transition-all duration-300 group-hover:bg-red-500"
                 :class="active === section.id
                     ? 'scale-125 bg-red-600 shadow-[0_0_10px_rgba(220,38,38,0.7)]'
                     : 'hover:scale-110'" />
