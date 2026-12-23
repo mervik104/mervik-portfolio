@@ -101,9 +101,6 @@ export async function createHeroTechCloud(
     const pairs = buildPairs()
 
     let gsap: Awaited<ReturnType<typeof loadGsap>>['gsap'] | null = null
-    if (animate) {
-        gsap = (await loadGsap()).gsap
-    }
 
     const entries: BubbleEntry[] = bubbleEls.map((el, index) => ({
             el,
@@ -373,6 +370,10 @@ export async function createHeroTechCloud(
         if (!animate) applyBubbles()
     })
     resizeObserver.observe(stage)
+
+    if (animate) {
+        gsap = (await loadGsap()).gsap
+    }
 
     if (animate && gsap) {
         gsap.ticker.add(frame)

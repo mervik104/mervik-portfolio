@@ -36,11 +36,10 @@ export function createProjectsScene({ root, grid }: ProjectsSceneRefs) {
 
         context = gsap.context(() => {
             if (heading) {
-                gsap.set(heading, { y: 20, opacity: 0 })
+                gsap.set(heading, { y: 20 })
 
                 gsap.to(heading, {
                     y: 0,
-                    opacity: 1,
                     duration: 0.7,
                     ease: 'power3.out',
                     scrollTrigger: {
@@ -58,7 +57,6 @@ export function createProjectsScene({ root, grid }: ProjectsSceneRefs) {
 
             gsap.set(cards, {
                 y: 48,
-                opacity: 0,
                 scale: 0.96,
                 rotationY: index => (index % 2 === 0 ? -4 : 4),
                 transformPerspective: 1000,
@@ -70,7 +68,6 @@ export function createProjectsScene({ root, grid }: ProjectsSceneRefs) {
             cards.forEach((card, index) => {
                 gsap.to(card, {
                     y: 0,
-                    opacity: 1,
                     scale: 1,
                     rotationY: 0,
                     duration: 0.95,

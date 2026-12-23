@@ -102,6 +102,8 @@ function clearIntroClass() {
     // Сообщаем hero, что можно начинать вход. Событие отправляем ровно один раз.
     if (wasPending && !introSignaled) {
         introSignaled = true
+        document.documentElement.setAttribute('data-hero-started', 'true')
+        window.dispatchEvent(new CustomEvent('mervik:hero-start'))
         window.dispatchEvent(new CustomEvent('mervik:intro-done'))
     }
 }

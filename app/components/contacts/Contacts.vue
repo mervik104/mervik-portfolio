@@ -1,5 +1,5 @@
 <template>
-    <section ref="rootEl" data-gsap-pending class="mb-16 md:mb-12">
+    <section ref="rootEl" class="mb-16 md:mb-12">
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <ContactItem v-for="contact in CONTACT_LINKS" :href="contact.href" :icon="contact.icon" :text="t(contact.key)"
                 :key="contact.key" />

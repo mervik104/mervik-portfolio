@@ -1,5 +1,5 @@
 <template>
-    <section ref="rootEl" data-gsap-pending class="mb-16 md:mb-24">
+    <section ref="rootEl" class="mb-16 md:mb-24">
         <SectionHeading :title="t('stack.title')" class="mb-8 md:mb-10" data-stack-fade />
 
         <div ref="gridEl" class="flex flex-col gap-7">

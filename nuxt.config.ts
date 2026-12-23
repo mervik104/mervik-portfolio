@@ -89,17 +89,30 @@ export default defineNuxtConfig({
         {
           innerHTML: `(() => {
   document.documentElement.classList.add('js');
+  const reveal = () => {
+    document.documentElement.classList.add('hero-curtain-done');
+    document.documentElement.setAttribute('data-hero-started', 'true');
+    window.dispatchEvent(new CustomEvent('mervik:hero-start'));
+  };
   try {
     const path = window.location.pathname;
     if (path.includes('/resume/')) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (window.matchMedia('(max-width: 767px)').matches) return;
-    if (window.sessionStorage.getItem('intro_played') === 'true') return;
-    document.documentElement.classList.add('intro-pending');
-    window.setTimeout(() => {
-      document.documentElement.classList.remove('intro-pending');
-    }, 2500);
+    let played = false;
+    try {
+      played = window.sessionStorage.getItem('intro_played') === 'true';
+    } catch (error) {}
+    const mobile = window.matchMedia('(max-width: 767px)').matches;
+    if (!played && !mobile) {
+      document.documentElement.classList.add('intro-pending');
+      window.setTimeout(() => {
+        document.documentElement.classList.remove('intro-pending');
+        reveal();
+      }, 2500);
+      return;
+    }
   } catch (error) {}
+  window.setTimeout(reveal, 650);
 })()`,
           tagPriority: 'critical',
         },

@@ -7,6 +7,7 @@
     </a>
 
     <Background />
+    <PageLoader />
 
     <ClientOnly>
       <IntroSplash />
@@ -53,6 +54,7 @@
 
 <script setup lang="ts">
 import Background from '@/components/shared/Background.vue';
+import PageLoader from '@/components/shared/PageLoader.vue';
 import IntroSplash from '@/components/shared/IntroSplash.vue';
 import Hero from '@/components/shared/Hero.vue';
 import LanguageToggle from '@/components/shared/LanguageToggle.vue';
@@ -61,7 +63,6 @@ import SectionHeading from '@/components/shared/SectionHeading.vue';
 import ScrollProgress from '@/components/shared/ScrollProgress.vue';
 import CustomCursor from '@/components/shared/CustomCursor.vue';
 
-useReveal()
 useSmoothScroll()
 
 const { t, locale } = useI18n()

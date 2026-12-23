@@ -6,9 +6,15 @@ const RED = '#ef4444'
 
 export function useParticles(host: Ref<HTMLElement | null>) {
     let container: Container | null = null
-    let initTimer = 0
-    let loadHandler: (() => void) | null = null
     let disposed = false
+    let ready = false
+
+    function markReady() {
+        if (ready) return
+        ready = true
+        document.documentElement.setAttribute('data-bg-ready', 'true')
+        window.dispatchEvent(new CustomEvent('mervik:bg-ready'))
+    }
 
     async function init() {
         const element = host.value
@@ -16,7 +22,10 @@ export function useParticles(host: Ref<HTMLElement | null>) {
 
         // канвас растягивается на весь документ, но контентная колонка плотная —
         // эффект виден только в полях страницы, где они есть (широкие экраны)
-        if (window.innerWidth < 1200) return
+        if (window.innerWidth < 1200) {
+            markReady()
+            return
+        }
 
         const reduceMotion =
             typeof window.matchMedia === 'function' &&
@@ -24,18 +33,36 @@ export function useParticles(host: Ref<HTMLElement | null>) {
 
         // tsparticles грузится только после проверки ширины и только на клиенте.
         // На мобильных эти чанки не запрашиваются вообще.
-        const [{ tsParticles }, { loadExternalGrabInteraction }, { loadLinksPreset }] = await Promise.all([
-            import('@tsparticles/engine'),
-            import('@tsparticles/interaction-external-grab'),
-            import('@tsparticles/preset-links'),
-        ])
+        let modules: Awaited<ReturnType<typeof Promise.all<[
+            Promise<typeof import('@tsparticles/engine')>,
+            Promise<typeof import('@tsparticles/interaction-external-grab')>,
+            Promise<typeof import('@tsparticles/preset-links')>,
+        ]>>>
+        try {
+            modules = await Promise.all([
+                import('@tsparticles/engine'),
+                import('@tsparticles/interaction-external-grab'),
+                import('@tsparticles/preset-links'),
+            ])
+        } catch {
+            markReady()
+            return
+        }
 
-        if (disposed || window.innerWidth < 1200) return
+        const [{ tsParticles }, { loadExternalGrabInteraction }, { loadLinksPreset }] = modules
+
+        if (disposed || window.innerWidth < 1200) {
+            markReady()
+            return
+        }
 
         await loadLinksPreset(tsParticles)
         await loadExternalGrabInteraction(tsParticles)
 
-        if (disposed) return
+        if (disposed) {
+            markReady()
+            return
+        }
 
         const area = window.innerWidth * document.body.scrollHeight
         const options: ISourceOptions = {
@@ -89,32 +116,15 @@ export function useParticles(host: Ref<HTMLElement | null>) {
         }
 
         container = (await tsParticles.load({ id: 'tsparticles-bg', element, options })) ?? null
-
-        // после полной загрузки шрифтов высота документа могла измениться —
-        // пересоздаём, чтобы частицы покрыли весь документ
-        const onLoad = () => {
-            void tsParticles.refresh()
-        }
-
-        loadHandler = onLoad
-        if (document.readyState === 'complete') {
-            window.setTimeout(onLoad, 150)
-        } else {
-            window.addEventListener('load', onLoad, { once: true })
-        }
+        markReady()
     }
 
     onMounted(() => {
-        // ждём, пока DOM и раскладка отрисуются
-        initTimer = window.setTimeout(() => {
-            void init()
-        }, 100)
+        void init()
     })
 
     onUnmounted(() => {
         disposed = true
-        clearTimeout(initTimer)
-        if (loadHandler) window.removeEventListener('load', loadHandler)
         container?.destroy()
         container = null
     })

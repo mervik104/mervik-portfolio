@@ -1,8 +1,8 @@
 <template>
     <section ref="rootEl" class="grow">
-        <SectionHeading :title="t('projects.title')" class="mb-8 md:mb-10" data-gsap-pending />
+        <SectionHeading :title="t('projects.title')" class="mb-8 md:mb-10" />
 
-        <div ref="gridEl" data-gsap-pending class="grid grid-cols-1 items-stretch gap-5 [overflow-anchor:none] md:grid-cols-2">
+        <div ref="gridEl" class="grid grid-cols-1 items-stretch gap-5 [overflow-anchor:none] md:grid-cols-2">
             <ExperienceCard v-for="item in projects" :key="item.slug" :item="item"
                 :expanded="expandedSlug === item.slug"
                 :wide="isDesktop && expandedSlug === item.slug"

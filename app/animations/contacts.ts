@@ -30,11 +30,10 @@ export function createContactsScene({ root }: ContactsSceneRefs) {
         context = gsap.context(() => {
             const links = gsap.utils.toArray<HTMLElement>('.contact-link', rootEl)
 
-            gsap.set(links, { y: 28, opacity: 0 })
+            gsap.set(links, { y: 28 })
 
             gsap.to(links, {
                 y: 0,
-                opacity: 1,
                 duration: 0.8,
                 ease: 'power3.out',
                 stagger: 0.09,

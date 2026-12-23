@@ -33,12 +33,11 @@ export function createStackScene({ root, grid }: StackSceneRefs) {
             const heading = gsap.utils.toArray<HTMLElement>('[data-stack-fade]', rootEl)
             const items = gsap.utils.toArray<HTMLElement>('.stack-item', gridEl)
 
-            gsap.set(heading, { y: 24, opacity: 0 })
-            gsap.set(items, { y: 24, opacity: 0 })
+            gsap.set(heading, { y: 24 })
+            gsap.set(items, { y: 24 })
 
             gsap.to(heading, {
                 y: 0,
-                opacity: 1,
                 duration: 0.75,
                 ease: 'power3.out',
                 scrollTrigger: {
@@ -49,7 +48,6 @@ export function createStackScene({ root, grid }: StackSceneRefs) {
             })
 
             gsap.to(items, {
-                opacity: 1,
                 y: 0,
                 duration: 0.8,
                 ease: 'power3.out',

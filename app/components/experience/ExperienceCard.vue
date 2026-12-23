@@ -30,7 +30,7 @@
             <div class="relative mt-3" :class="wide ? 'max-w-4xl' : ''">
                 <div ref="textEl" class="experience-description text-pretty text-[13px] md:text-sm leading-relaxed text-neutral-300"
                     :class="!isExpanded ? 'line-clamp-3' : ''"
-                    :style="{ maxHeight: isExpanded ? fullHeight + 'px' : collapsedHeight + 'px' }">
+                    :style="{ maxHeight: isExpanded ? fullHeight + 'px' : (ready ? collapsedHeight + 'px' : undefined) }">
                     {{ item.description[locale] }}
                 </div>
             </div>
@@ -358,6 +358,7 @@ useTilt(tiltEl, 4, () => isExpanded.value)
 
 const collapsedHeight = ref(0)
 const fullHeight = ref(0)
+const ready = ref(false)
 
 let cachedLineHeight = 0
 
@@ -374,6 +375,7 @@ function measure() {
     collapsedHeight.value = Math.ceil(cachedLineHeight * 3)
     fullHeight.value = Math.max(el.scrollHeight, collapsedHeight.value)
     needsToggle.value = fullHeight.value > collapsedHeight.value + 1
+    ready.value = true
 }
 
 function toggle() {
